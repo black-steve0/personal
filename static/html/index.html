@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/index.css">
+</head>
+
+<body data-theme="dark">
+    <div class="left">
+        <div class="terminal">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">guest@steve0.dev:
+                        ~/sidebar — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+            <div class="term-body">
+                <div class="term-line"><span class="p1">guest</span><span style="color:var(--text-faint)">@</span><span
+                        class="p2">steve0.dev</span><span style="color:var(--text-faint)">:</span><span
+                        class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="cmd"
+                        id="typed"></span><span class="block-cursor"></span>cat html/parts/sidebar.html <span
+                        class="p1">⏎</span></div>
+
+            </div>
+        </div>
+        <br><br>
+        <div class="terminal">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">guest@steve0.dev:
+                        ~/guestbook — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+            <div class="term-body">
+                <div class="term-line"><span class="p1">guest</span><span style="color:var(--text-faint)">@</span><span
+                        class="p2">steve0.dev</span><span style="color:var(--text-faint)">:</span><span
+                        class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="cmd"
+                        id="typed"></span><span class="block-cursor"></span>cat html/parts/guestbook.html <span
+                        class="p1">⏎</span></div>
+
+            </div>
+        </div>
+        <br><br>
+        <div class="terminal">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">guest@steve0.dev:
+                        ~/chat — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+            <div class="term-body">
+
+                <div class="term-line"><span class="p1">guest</span><span style="color:var(--text-faint)">@</span><span
+                        class="p2">steve0.dev</span><span style="color:var(--text-faint)">:</span><span
+                        class="path">~</span><span style="color:var(--text-faint)">$</span> tail -n 10
+                    chat.log <span class="p1">⏎</span></div>
+
+                <div class="guestbook-log" id="guestbookLog" aria-live="polite"></div>
+
+                <div class="guestbook-form" id="guestbookForm">
+                    <div class="gf-line">
+                        <span>$ echo</span>
+                        <input type="text" id="gfMsg" class="gf-input" placeholder="type a message…" maxlength="200"
+                            aria-label="Guestbook message">
+                    </div>
+                    <div class="gf-line">
+                        <span>--from</span>
+                        <input type="text" id="gfName" class="gf-input gf-name" placeholder="guest" maxlength="24"
+                            aria-label="Your name (optional)">
+                        <span>&gt;&gt; chat.log</span>
+                    </div>
+                    <div class="gf-actions">
+                        <button onclick="sendMessage()" class="btn-bracket">enter</button>
+                    </div>
+                    <div class="gf-status" id="gfStatus" role="status"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>
+    <div class="center">
+        <div class="topbar">
+            <a href="steve0.dev">steve0.dev</a>
+            <button class="icon-btn" id="themeToggle" title="Toggle theme"
+                aria-label="Toggle light/dark theme">◐</button>
+        </div>
+        <div class="h-boot">
+            <div><span class="ok">[ok]</span> loaded ~/.bashrc</div>
+            <div><span class="ok">[ok]</span> mounted ~/projects (14 entries)</div>
+            <div><span class="ok">[ok]</span> welcome back, or hello for the first time.</div>
+        </div>
+
+
+        <div class="terminal">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">guest@steve0:
+                        ~/welcome — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+
+
+            <div class="term-body" id="terminal">
+                <div class="term-line"><span class="p1">guest</span><span style="color:var(--text-faint)">@</span><span
+                        class="p2">steve0.dev</span><span style="color:var(--text-faint)">:</span><span
+                        class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="cmd"
+                        id="typed"></span><span class="block-cursor"></span>cat html/pages/index.html <span
+                        class="p1">⏎</span></div>
+
+                <section class="kit-section" id="hero">
+                    <div class="hero">
+                        <h1><div style="color:#333">&lt;h1&gt;</div>Welcome to <span class="accent">steve0</span>.dev<div style="color:#333">&lt;/h1&gt;</div></h1>
+                        <p class="h-sub">
+                            This is just a personal website where i put random stuff i wanna share or use and all
+                            that.<br>
+                            <br>
+                            focused more on what i want for myself rather than for other people to use so dont expect
+                            much user friendliness or clear explanations for the stuff on here.
+                        <div class="inline">there are also some projects that might be useful to you, you can have a
+                            look over <a class="here" href="projects">here →</a></div>
+                        </p><br><br><br>
+                        <a href="more" class="choice green" onmouseover="consoleWrite(`cd ~/more`)"
+                            onmouseout="consoleWrite(``)"><span class="arrow">></span>
+                            1. looking for something else? cd ~/more</a><br>
+                        <a onclick="runCommand(`bio`)" class="choice cyan" onmouseover="consoleWrite(`cat ~/me`)"
+                            onmouseout="consoleWrite(``)"><span class="arrow">></span>
+                            2. who are you? cat ~/me</a><br>
+                        <a href="#projects" class="choice red" onmouseover="consoleWrite(`cd ~/games`)"
+                            onmouseout="consoleWrite(``)"><span class="arrow">></span>
+                            3. you got games on yo site? cd ~/games</a>
+                    </div>
+                </section>
+                <div class="term-line" id="line" style="margin-top:6px;">
+                    <span class="p1">guest</span><span style="color:var(--text-faint)">@</span><span
+                        class="p2">steve0.dev</span><span style="color:var(--text-faint)">:</span><span
+                        class="path">~</span><span style="color:var(--text-faint)">$</span> <span
+                        class="block-cursor"></span>
+                    <span id="command" style="color:var(--text-faint)"></span>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+    <div class="right">
+
+    </div>
+</body>
+<script src="js/index.js"></script>
+
+</html>

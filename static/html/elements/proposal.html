@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>steve0.dev</title>
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/elements/index.css">
+</head>
+
+<body data-theme="dark">
+    <div class="left">
+        <!-- ~/whoami : neofetch-style profile card -->
+        <div class="terminal" id="whoami">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">guest@steve0.dev:
+                        ~/whoami — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+            <div class="term-body">
+                <div class="term-line"><span class="p1">guest</span><span
+                        style="color:var(--text-faint)">@</span><span class="p2">steve0.dev</span><span
+                        style="color:var(--text-faint)">:</span><span class="path">~</span><span
+                        style="color:var(--text-faint)">$</span> neofetch <span class="p1">⏎</span></div>
+
+                <div class="neofetch">
+                    <pre class="neofetch-art" aria-hidden="true">   ▄▄▄▄▄
+  █ ◕ ◕ █
+  █  ▽  █
+   ▀▀▀▀▀
+  ▐ ▐▌▌ ▌</pre>
+                    <div class="neofetch-info">
+                        <div class="nf-user">guest@steve0.dev</div>
+                        <div class="nf-rule">-----------------</div>
+                        <div class="nf-row"><span class="nf-key">os</span><span class="nf-val">steve0.dev
+                                v2.4</span></div>
+                        <div class="nf-row"><span class="nf-key">host</span><span class="nf-val">raspberry-pi-under-desk</span>
+                        </div>
+                        <div class="nf-row"><span class="nf-key">uptime</span><span class="nf-val"
+                                id="nf-uptime">calculating…</span></div>
+                        <div class="nf-row"><span class="nf-key">shell</span><span
+                                class="nf-val">/bin/curiosity</span></div>
+                        <div class="nf-row"><span class="nf-key">packages</span><span class="nf-val">14
+                                (projects)</span></div>
+                        <div class="nf-row"><span class="nf-key">status</span><span class="nf-val">compiling
+                                thoughts…</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br><br>
+        <!-- ~/guestbook : real localStorage-backed guestbook -->
+        <div class="terminal" id="guestbook">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">guest@steve0.dev:
+                        ~/guestbook — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+            <div class="term-body">
+                <div class="term-line"><span class="p1">guest</span><span
+                        style="color:var(--text-faint)">@</span><span class="p2">steve0.dev</span><span
+                        style="color:var(--text-faint)">:</span><span class="path">~</span><span
+                        style="color:var(--text-faint)">$</span> tail -n 4 guestbook.log <span
+                        class="p1">⏎</span></div>
+
+                <div class="guestbook-log" id="guestbookLog" aria-live="polite"></div>
+
+                <form class="guestbook-form" id="guestbookForm">
+                    <div class="gf-line">
+                        <span>$ echo</span>
+                        <input type="text" id="gfMsg" class="gf-input" placeholder="type a message…" maxlength="200"
+                            aria-label="Guestbook message">
+                    </div>
+                    <div class="gf-line">
+                        <span>--from</span>
+                        <input type="text" id="gfName" class="gf-input gf-name" placeholder="guest" maxlength="24"
+                            aria-label="Your name (optional)">
+                        <span>&gt;&gt; guestbook.log</span>
+                    </div>
+                    <div class="gf-actions">
+                        <button type="submit" class="btn-bracket">post</button>
+                    </div>
+                    <div class="gf-status" id="gfStatus" role="status"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="center">
+        <div class="topbar">
+            <a href="/">steve0.dev</a>
+            <button class="icon-btn" id="themeToggle" title="Toggle theme"
+                aria-label="Toggle light/dark theme">◐</button>
+        </div>
+        <div class="h-boot">
+            <div><span class="ok">[ok]</span> loaded ~/.bashrc</div>
+            <div><span class="ok">[ok]</span> mounted ~/projects (14 entries)</div>
+            <div><span class="ok">[ok]</span> welcome back, or hello for the first time.</div>
+        </div>
+
+
+        <div class="terminal">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">guest@steve0:
+                        ~/welcome — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+
+
+            <div class="term-body">
+                <div class="term-line"><span class="p1">guest</span><span
+                        style="color:var(--text-faint)">@</span><span class="p2">steve0.dev</span><span
+                        style="color:var(--text-faint)">:</span><span class="path">~</span><span
+                        style="color:var(--text-faint)">$</span> cat html/pages/index.html <span
+                        class="p1">⏎</span></div>
+
+                <section class="kit-section" id="hero">
+                    <div class="hero">
+                        <h1>Welcome to <span class="accent">steve0</span>.dev</h1>
+                        <p class="h-sub">
+                            This is just a personal website where i put random stuff i wanna share or use and all
+                            that.<br>
+                            <br>
+                            focused more on what i want for myself rather than for other people to use so dont expect
+                            much user friendliness or clear explanations for the stuff on here.
+                        </p>
+                        <div class="inline">there are also some projects that might be useful to you, you can have a
+                            look over <a class="here" href="projects">here →</a></div>
+                        <br><br>
+                        <a href="more" class="choice green" onmouseover="consoleWrite(`cd ~/more`)"
+                            onmouseout="consoleWrite(``)"><span class="arrow">></span>
+                            1. looking for something else? cd ~/more</a><br>
+                        <a href="about" class="choice cyan" onmouseover="consoleWrite(`cd ~/about`)"
+                            onmouseout="consoleWrite(``)"><span class="arrow">></span>
+                            2. who are you? cd ~/about</a><br>
+                        <a href="games" class="choice red" onmouseover="consoleWrite(`cd ~/games`)"
+                            onmouseout="consoleWrite(``)"><span class="arrow">></span>
+                            3. you got games on yo site? cd ~/games</a><br>
+                        <br>
+                    </div>
+                </section>
+                <div class="term-line" style="margin-top:6px;">
+                    <span class="p1">guest</span><span style="color:var(--text-faint)">@</span><span
+                        class="p2">steve0.dev</span><span style="color:var(--text-faint)">:</span><span
+                        class="path">~</span><span style="color:var(--text-faint)">$</span> <span
+                        class="block-cursor"></span>
+                    <span id="command" style="color:var(--text-faint)"></span>
+                </div>
+                <button class="btn-bracket">write entry</button>
+                <button class="btn-caret">back</button>
+                <button class="btn-box">confirm</button>
+                <button class="btn-key">ENTER</button>
+                <button class="btn-dashed">rm --dry-run</button>
+
+            </div>
+        </div>
+
+
+    </div>
+    <div class="right">
+        <!-- ~/nav : ls-style directory listing used as site navigation -->
+        <div class="terminal" id="nav-term">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">guest@steve0.dev:
+                        ~/site — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+            <div class="term-body">
+                <div class="term-line"><span class="p1">guest</span><span
+                        style="color:var(--text-faint)">@</span><span class="p2">steve0.dev</span><span
+                        style="color:var(--text-faint)">:</span><span class="path">~</span><span
+                        style="color:var(--text-faint)">$</span> ls -la ~/site <span class="p1">⏎</span></div>
+
+                <nav class="dir-listing" aria-label="Site navigation">
+                    <a class="dir-row is-dir" href="#hero"><span class="dir-perm">drwxr-xr-x</span><span
+                            class="dir-name">home</span><span class="dir-desc">this page</span></a>
+                    <a class="dir-row is-dir" href="about"><span class="dir-perm">drwxr-xr-x</span><span
+                            class="dir-name">about</span><span class="dir-desc">who i am</span></a>
+                    <a class="dir-row is-dir" href="projects"><span class="dir-perm">drwxr-xr-x</span><span
+                            class="dir-name">projects</span><span class="dir-desc">stuff i built</span></a>
+                    <a class="dir-row is-dir" href="games"><span class="dir-perm">drwxr-xr-x</span><span
+                            class="dir-name">games</span><span class="dir-desc">stuff i wasted time on</span></a>
+                    <a class="dir-row is-dir" href="more"><span class="dir-perm">drwxr-xr-x</span><span
+                            class="dir-name">more</span><span class="dir-desc">the rest of it</span></a>
+                    <a class="dir-row is-file" href="#guestbook"><span class="dir-perm">-rw-r--r--</span><span
+                            class="dir-name">guestbook</span><span class="dir-desc">sign it →</span></a>
+                </nav>
+            </div>
+        </div>
+        <br><br>
+        <!-- ~/status : live clock, uptime, session info -->
+        <div class="terminal" id="status-term">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">guest@steve0.dev:
+                        ~/status — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+            <div class="term-body">
+                <div class="term-line"><span class="p1">guest</span><span
+                        style="color:var(--text-faint)">@</span><span class="p2">steve0.dev</span><span
+                        style="color:var(--text-faint)">:</span><span class="path">~</span><span
+                        style="color:var(--text-faint)">$</span> date && uptime <span class="p1">⏎</span></div>
+
+                <div class="status-grid">
+                    <div class="status-row"><span class="sr-label">status</span><span class="sr-val"><span
+                                class="pulse-dot" aria-hidden="true"></span>online</span></div>
+                    <div class="status-row"><span class="sr-label">local time</span><span class="sr-val"
+                            id="st-clock">--:--:--</span></div>
+                    <div class="status-row"><span class="sr-label">date</span><span class="sr-val"
+                            id="st-date">—</span></div>
+                    <div class="status-row"><span class="sr-label">session</span><span class="sr-val"
+                            id="st-session">sess_000000</span></div>
+                    <div class="status-row"><span class="sr-label">your visits</span><span class="sr-val"
+                            id="st-visits">1</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+<script src="js/elements/index.js"></script>
+<script src="js/index.js"></script>
+
+</html>

@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>~/ui-kit-2</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐧</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0d10;
+    --bg-alt: #08090b;
+    --panel: #111417;
+    --panel-hover: #161a1e;
+    --border: #262b31;
+    --border-soft: #1c2024;
+    --text: #d6dbe0;
+    --text-dim: #7d8790;
+    --text-faint: #4d555d;
+    --amber: #e0a458;
+    --amber-dim: #a97b3f;
+    --cyan: #56c2d6;
+    --cyan-dim: #3a8a99;
+    --green: #6bc17a;
+    --red: #e0665c;
+    --violet: #a68cd6;
+    --radius: 4px;
+    --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  [data-theme="light"]{
+    --bg: #eeece4; --bg-alt: #e4e1d6; --panel: #f8f6ef; --panel-hover: #f1efe6;
+    --border: #d3cebb; --border-soft: #ddd8c7; --text: #24221d; --text-dim: #635e50;
+    --text-faint: #9a927c; --amber: #a86a24; --amber-dim: #85541c; --cyan: #1f7f8f;
+    --cyan-dim: #17606c; --green: #3f7f4c; --red: #a8402f; --violet: #6d54a0;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh;
+    line-height: 1.5; transition: background 0.3s ease, color 0.3s ease; -webkit-font-smoothing: antialiased;
+    padding: 40px 18px 80px;
+  }
+  ::selection{ background: var(--amber); color: var(--bg-alt); }
+  a{ color: inherit; }
+  button, input, textarea, select{ font-family: inherit; }
+  code{ font-family: var(--mono); }
+  .wrap{ max-width: 920px; margin: 0 auto; }
+
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center; max-width: 920px; margin: 0 auto 14px;
+    font-family: var(--mono); font-size: 11.5px; color: var(--text-faint);
+  }
+  .top-actions{ display:flex; gap:8px; }
+  .icon-btn{
+    background: transparent; border: 1px solid var(--border); color: var(--text-dim); width: 26px; height: 22px;
+    border-radius: 3px; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size: 12px;
+    transition: all 0.15s ease;
+  }
+  .icon-btn:hover{ color: var(--text); border-color: var(--amber-dim); }
+  .icon-btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible{
+    outline: 1px solid var(--amber); outline-offset: 2px;
+  }
+
+  .terminal{
+    background: var(--bg-alt); border: 1px solid var(--border); border-radius: 3px; overflow: hidden;
+    box-shadow: 0 24px 60px -30px rgba(0,0,0,0.7);
+  }
+  .term-chrome{
+    display:flex; align-items:center; justify-content:space-between; padding: 7px 10px 7px 12px;
+    border-bottom: 1px solid var(--border-soft); background: var(--panel);
+  }
+  .term-chrome-left{ display:flex; align-items:center; gap:7px; }
+  .term-chrome-left .tux{ font-size: 12px; filter: grayscale(1) contrast(1.4); opacity: .85; }
+  .term-title{ font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
+  .term-winctl{ display:flex; gap:2px; }
+  .term-winctl span{
+    width: 22px; height: 18px; display:flex; align-items:center; justify-content:center; font-size: 11px;
+    color: var(--text-faint); border-radius: 2px;
+  }
+  .term-winctl span:hover{ background: var(--border-soft); color: var(--text); }
+  .term-winctl span.close:hover{ background: var(--red); color: var(--bg-alt); }
+  .term-body{ padding: 22px 22px 20px; font-family: var(--mono); font-size: 13.5px; }
+  .term-line{ color: var(--text-dim); margin-bottom: 2px; }
+  .term-line .p1{ color: var(--green); }
+  .term-line .p2{ color: var(--cyan); }
+  .term-line .path{ color: var(--amber); }
+  .block-cursor{
+    display:inline-block; width: 8px; height: 15px; background: var(--text); vertical-align: -2px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .term-sub{ margin: 8px 0 30px; color: var(--text-faint); font-family: var(--sans); font-size: 13px; line-height: 1.6; max-width: 62ch; }
+
+  .kit-section{ margin-bottom: 44px; }
+  .kit-section:last-child{ margin-bottom: 0; }
+  .kit-head{
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; padding-bottom: 8px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .kit-head .cmd-prompt{ color: var(--text-faint); font-size: 12.5px; }
+  .kit-head h2{ font-size: 14px; font-weight: 600; color: var(--text); letter-spacing: 0.01em; }
+  .kit-head .kit-num{ color: var(--text-faint); font-size: 11px; }
+  .kit-note{ color: var(--text-faint); font-size: 12px; font-family: var(--sans); margin: -10px 0 16px; max-width: 60ch; }
+
+  .demo-grid{ display:flex; flex-wrap:wrap; gap: 10px; align-items:flex-start; margin-bottom: 14px; }
+  .demo-grid.column{ flex-direction: column; align-items: stretch; }
+  .demo-grid.cols-2{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .demo-grid.cols-3{ display:grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  @media (max-width: 640px){ .demo-grid.cols-2, .demo-grid.cols-3{ grid-template-columns: 1fr; } }
+
+  .snip-btn{
+    font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); background: transparent;
+    border: 1px solid var(--border-soft); border-radius: 3px; padding: 2px 7px; cursor:pointer; margin-bottom: 14px;
+    display:inline-flex; gap:5px; align-items:center;
+  }
+  .snip-btn:hover{ color: var(--cyan); border-color: var(--cyan-dim); }
+
+  .btn{
+    font-family: var(--mono); font-size: 12.5px; font-weight: 600; border-radius: 3px; padding: 7px 14px;
+    cursor: pointer; letter-spacing: 0.01em; display:inline-flex; align-items:center; gap:6px; transition: all 0.15s ease;
+    border: 1px solid transparent;
+  }
+  .btn-primary{ background: var(--amber); color: var(--bg-alt); border-color: var(--amber); }
+  .btn-primary:hover{ filter: brightness(1.12); }
+  .btn-secondary{ background: transparent; color: var(--cyan); border-color: var(--cyan-dim); }
+  .btn-secondary:hover{ background: rgba(86,194,214,0.08); }
+  .btn-ghost{ background: transparent; color: var(--text-dim); border-color: var(--border); }
+  .btn-ghost:hover{ color: var(--text); border-color: var(--text-faint); }
+  .btn-danger{ background: transparent; color: var(--red); border-color: var(--red); opacity: 0.85; }
+  .btn-danger:hover{ background: var(--red); color: var(--bg-alt); opacity:1; }
+  .btn-sm{ font-size: 11px; padding: 4px 10px; }
+  .btn:disabled{ opacity: 0.35; cursor: not-allowed; }
+  .btn-icon{
+    width: 30px; height: 30px; padding: 0; justify-content:center; background: transparent; color: var(--text-dim);
+    border: 1px solid var(--border); border-radius: 3px;
+  }
+  .btn-icon:hover{ color: var(--text); border-color: var(--amber-dim); }
+
+  .badge{
+    font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing:0.02em; padding: 2px 7px;
+    border-radius: 3px; border: 1px solid transparent; text-transform: lowercase;
+  }
+  .badge-green{ background: rgba(107,193,122,0.12); color: var(--green); border-color: rgba(107,193,122,0.3); }
+  .badge-amber{ background: rgba(224,164,88,0.12); color: var(--amber); border-color: rgba(224,164,88,0.3); }
+  .badge-red{ background: rgba(224,102,92,0.12); color: var(--red); border-color: rgba(224,102,92,0.3); }
+  .badge-cyan{ background: rgba(86,194,214,0.12); color: var(--cyan); border-color: rgba(86,194,214,0.3); }
+  .badge-dim{ background: var(--panel); color: var(--text-faint); border-color: var(--border); }
+
+  input[type="text"], input[type="email"], input[type="password"], textarea, select.form-select{
+    width: 100%; background: var(--panel); border: 1px solid var(--border); border-radius: 3px; padding: 8px 10px;
+    color: var(--text); font-size: 12.5px; font-family: var(--mono);
+  }
+  input[type="text"]:focus, textarea:focus, select.form-select:focus{ outline:none; border-color: var(--amber-dim); }
+  ::placeholder{ color: var(--text-faint); }
+  .field{ display:flex; flex-direction:column; gap:5px; }
+  .field label{ font-size: 10.5px; color: var(--green); font-family: var(--mono); }
+  .field label::before{ content: "> "; color: var(--text-faint); }
+
+  .avatar{
+    width: 30px; height: 30px; border-radius: 50%; background: var(--panel); border: 1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-family: var(--mono); font-size: 11px;
+    color: var(--cyan); font-weight:700; flex-shrink:0;
+  }
+
+  /* ================= 15. NOTIFICATIONS / TOAST STACK ================= */
+  .notif-stack{ display:flex; flex-direction:column; gap:8px; max-width: 380px; }
+  .notif{
+    background: var(--panel); border: 1px solid var(--border-soft); border-radius: 3px; padding: 10px 12px;
+    display:flex; gap:10px; align-items:flex-start; font-family: var(--mono); font-size: 12px;
+  }
+  .notif .n-icon{ flex-shrink:0; font-weight:700; }
+  .notif.n-ok .n-icon{ color: var(--green); }
+  .notif.n-err .n-icon{ color: var(--red); }
+  .notif.n-info .n-icon{ color: var(--cyan); }
+  .notif .n-body{ color: var(--text-dim); flex:1; line-height:1.5; }
+  .notif .n-title{ color: var(--text); font-weight:600; display:block; margin-bottom:2px; }
+  .notif .n-close{ background:none; border:none; color: var(--text-faint); cursor:pointer; font-size:13px; flex-shrink:0; }
+  .notif .n-close:hover{ color: var(--text); }
+
+  /* ================= 16. DROPDOWN MENU ================= */
+  .dropdown{ position:relative; display:inline-block; }
+  .dropdown-menu{
+    position:absolute; top: calc(100% + 6px); left:0; min-width: 180px; background: var(--panel);
+    border: 1px solid var(--border); border-radius: 3px; padding: 5px; display:none; z-index: 30;
+    box-shadow: 0 14px 34px -12px rgba(0,0,0,0.6);
+  }
+  .dropdown.open .dropdown-menu{ display:block; }
+  .dropdown-menu a, .dropdown-menu button{
+    display:flex; align-items:center; gap:8px; width:100%; text-align:left; background:none; border:none;
+    color: var(--text-dim); font-family: var(--mono); font-size: 12px; padding: 7px 8px; border-radius: 3px;
+    cursor:pointer; text-decoration:none;
+  }
+  .dropdown-menu a:hover, .dropdown-menu button:hover{ background: var(--panel-hover); color: var(--text); }
+  .dropdown-menu .div{ height:1px; background: var(--border-soft); margin: 4px 2px; }
+  .dropdown-menu .danger{ color: var(--red); }
+
+  /* ================= 17. SEARCH / COMMAND PALETTE ================= */
+  .cmdk-overlay{ position: fixed; inset:0; background: rgba(0,0,0,0.55); display:none; align-items:flex-start; justify-content:center; padding: 12vh 20px; z-index: 150; }
+  .cmdk-overlay.open{ display:flex; }
+  .cmdk-box{ width:100%; max-width: 480px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 4px; box-shadow: 0 30px 70px -20px rgba(0,0,0,0.8); overflow:hidden; }
+  .cmdk-input-row{ display:flex; align-items:center; gap:8px; padding: 12px 14px; border-bottom: 1px solid var(--border-soft); }
+  .cmdk-input-row .prompt-chevron{ color: var(--green); font-family:var(--mono); }
+  .cmdk-input{ flex:1; background:none; border:none; color: var(--text); font-family: var(--mono); font-size: 13.5px; }
+  .cmdk-input:focus{ outline:none; }
+  .cmdk-results{ max-height: 260px; overflow-y:auto; padding: 6px; }
+  .cmdk-item{
+    display:flex; justify-content:space-between; align-items:center; padding: 8px 10px; border-radius: 3px;
+    font-family: var(--mono); font-size: 12.5px; color: var(--text-dim); cursor:pointer;
+  }
+  .cmdk-item:hover, .cmdk-item.sel{ background: var(--panel-hover); color: var(--text); }
+  .cmdk-item .path-hint{ color: var(--text-faint); font-size: 11px; }
+
+  /* ================= 18. FILE TREE ================= */
+  .filetree{ font-family: var(--mono); font-size: 12.5px; color: var(--text-dim); line-height: 1.9; }
+  .filetree ul{ list-style:none; padding-left: 18px; border-left: 1px dashed var(--border-soft); margin-left: 6px; }
+  .filetree > ul{ padding-left:0; border-left:none; margin-left:0; }
+  .filetree li{ position:relative; }
+  .filetree .ft-row{ display:flex; align-items:center; gap:6px; cursor:pointer; padding: 1px 4px; border-radius:3px; }
+  .filetree .ft-row:hover{ background: var(--panel-hover); }
+  .filetree .ft-icon{ color: var(--text-faint); width:14px; display:inline-block; }
+  .filetree .ft-dir > .ft-row .ft-icon{ color: var(--amber); }
+  .filetree .ft-file > .ft-row .ft-name{ color: var(--cyan); }
+  .filetree .ft-dir > .ft-row .ft-name{ color: var(--text); font-weight:600; }
+  .filetree .ft-meta{ color: var(--text-faint); font-size: 10.5px; margin-left:auto; }
+
+  /* ================= 19. TIMELINE / LOG ================= */
+  .log-view{ font-family: var(--mono); font-size: 12px; background: var(--panel); border: 1px solid var(--border-soft); border-radius: 3px; padding: 12px 14px; line-height: 1.9; max-height: 220px; overflow-y:auto; }
+  .log-view .ln{ color: var(--text-faint); display:inline-block; width: 30px; }
+  .log-view .lvl-info{ color: var(--cyan); }
+  .log-view .lvl-ok{ color: var(--green); }
+  .log-view .lvl-warn{ color: var(--amber); }
+  .log-view .lvl-err{ color: var(--red); }
+
+  .timeline{ position:relative; padding-left: 22px; }
+  .timeline::before{ content:''; position:absolute; left:5px; top:4px; bottom:4px; width:1px; background: var(--border); }
+  .timeline-item{ position:relative; padding-bottom: 18px; }
+  .timeline-item:last-child{ padding-bottom:0; }
+  .timeline-item::before{ content:''; position:absolute; left:-22px; top:3px; width:9px; height:9px; border-radius:50%; background: var(--amber); border: 2px solid var(--bg-alt); box-shadow: 0 0 0 1px var(--amber-dim); }
+  .timeline-item .t-time{ font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); }
+  .timeline-item .t-title{ font-family: var(--mono); font-size: 12.5px; color: var(--text); margin: 2px 0; }
+  .timeline-item .t-body{ font-size: 12px; color: var(--text-dim); font-family: var(--sans); }
+
+  /* ================= 20. PRICING / PLAN CARDS ================= */
+  .plan-card{
+    border: 1px solid var(--border-soft); border-radius: 4px; padding: 18px; background: var(--panel);
+    display:flex; flex-direction:column; gap: 10px;
+  }
+  .plan-card.featured{ border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber) inset; position:relative; }
+  .plan-card.featured::before{ content:'recommended'; position:absolute; top:-9px; left: 14px; background: var(--amber); color: var(--bg-alt); font-family: var(--mono); font-size: 9.5px; font-weight:700; padding: 1px 7px; border-radius: 3px; letter-spacing:0.03em; }
+  .plan-card .p-name{ font-family: var(--mono); font-size: 11px; color: var(--text-faint); text-transform:lowercase; }
+  .plan-card .p-price{ font-family: var(--mono); font-size: 26px; font-weight:700; color: var(--text); }
+  .plan-card .p-price span{ font-size: 12px; color: var(--text-faint); font-weight:400; }
+  .plan-card ul{ list-style:none; display:flex; flex-direction:column; gap:6px; margin: 4px 0; }
+  .plan-card li{ font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); display:flex; gap:7px; }
+  .plan-card li::before{ content:'✓'; color: var(--green); }
+
+  /* ================= 21. RATING ================= */
+  .rating{ display:inline-flex; gap:3px; font-size: 16px; color: var(--border); }
+  .rating .on{ color: var(--amber); }
+  .rating-text{ font-family: var(--mono); font-size: 11px; color: var(--text-faint); margin-left:6px; }
+
+  /* ================= 22. FILE UPLOAD / DROPZONE ================= */
+  .dropzone{
+    border: 1px dashed var(--border); border-radius: 4px; padding: 26px 16px; text-align:center;
+    font-family: var(--mono); font-size: 12.5px; color: var(--text-faint); cursor:pointer; transition: all .15s ease;
+  }
+  .dropzone:hover{ border-color: var(--amber-dim); color: var(--text-dim); }
+  .dropzone .dz-icon{ font-size: 20px; margin-bottom: 8px; color: var(--text-faint); }
+  .upload-row{
+    display:flex; align-items:center; gap:10px; font-family: var(--mono); font-size: 12px; color: var(--text-dim);
+    background: var(--panel); border: 1px solid var(--border-soft); border-radius: 3px; padding: 8px 10px; margin-top:10px;
+  }
+  .upload-row .u-name{ flex:1; color: var(--text); }
+  .upload-row .u-bar{ width: 70px; height:5px; background: var(--border); border-radius:3px; overflow:hidden; }
+  .upload-row .u-bar-fill{ height:100%; width:64%; background: var(--cyan); }
+
+  /* ================= 23. STEPPER / WIZARD ================= */
+  .stepper{ display:flex; align-items:center; font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); }
+  .step{ display:flex; align-items:center; gap:8px; }
+  .step .s-circ{
+    width: 24px; height:24px; border-radius:50%; border: 1px solid var(--border); display:flex; align-items:center;
+    justify-content:center; font-size: 11px; color: var(--text-faint); background: var(--panel); flex-shrink:0;
+  }
+  .step.done .s-circ{ background: var(--green); border-color: var(--green); color: var(--bg-alt); }
+  .step.current .s-circ{ border-color: var(--amber); color: var(--amber); }
+  .step.current .s-label{ color: var(--text); }
+  .step-sep{ width: 30px; height:1px; background: var(--border); margin: 0 6px; }
+  .step-sep.done{ background: var(--green); }
+
+  /* ================= 24. CHAT BUBBLES ================= */
+  .chat-thread{ display:flex; flex-direction:column; gap:10px; }
+  .chat-row{ display:flex; gap:9px; max-width: 78%; }
+  .chat-row.self{ align-self:flex-end; flex-direction:row-reverse; }
+  .chat-bubble{
+    background: var(--panel); border: 1px solid var(--border-soft); border-radius: 4px; padding: 8px 11px;
+    font-family: var(--mono); font-size: 12.5px; color: var(--text-dim); line-height:1.55;
+  }
+  .chat-row.self .chat-bubble{ background: rgba(224,164,88,0.1); border-color: var(--amber-dim); color: var(--text); }
+  .chat-meta{ font-size: 10px; color: var(--text-faint); margin-top: 3px; }
+
+  /* ================= 25. COMMENT / THREAD ================= */
+  .comment{ display:flex; gap:10px; }
+  .comment .c-body{ flex:1; }
+  .comment .c-head{ display:flex; gap:8px; align-items:baseline; font-family: var(--mono); font-size: 12px; }
+  .comment .c-user{ color: var(--text); font-weight:600; }
+  .comment .c-time{ color: var(--text-faint); font-size: 10.5px; }
+  .comment .c-text{ font-size: 12.5px; color: var(--text-dim); font-family: var(--sans); margin: 3px 0 6px; line-height:1.6; }
+  .comment .c-actions{ display:flex; gap:12px; font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); }
+  .comment .c-actions button{ background:none; border:none; color:inherit; cursor:pointer; }
+  .comment .c-actions button:hover{ color: var(--cyan); }
+  .comment-reply{ margin-left: 40px; margin-top: 12px; }
+
+  /* ================= 26. SKELETON LOADER ================= */
+  .skel{ background: linear-gradient(90deg, var(--panel) 25%, var(--panel-hover) 50%, var(--panel) 75%); background-size: 200% 100%; animation: skel-shimmer 1.4s ease-in-out infinite; border-radius: 3px; }
+  @keyframes skel-shimmer{ 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+  .skel-line{ height: 11px; margin-bottom: 8px; }
+  .skel-avatar{ width:34px; height:34px; border-radius:50%; }
+
+  /* ================= 27. SPARKLINE / MINI CHART ================= */
+  .sparkline-wrap{ display:flex; align-items:center; gap:12px; }
+  .sparkline-wrap svg{ display:block; }
+  .spark-figures .sf-val{ font-family: var(--mono); font-size: 18px; color: var(--text); font-weight:700; }
+  .spark-figures .sf-label{ font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); }
+
+  /* ================= 28. KEYBOARD SHORTCUTS PANEL ================= */
+  .kbd-panel{ display:grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  .kbd-row{ display:flex; justify-content:space-between; align-items:center; font-family: var(--mono); font-size: 12px; padding: 5px 0; border-bottom: 1px solid var(--border-soft); }
+  .kbd-row .k-desc{ color: var(--text-dim); }
+  kbd{ font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); background: var(--panel); border: 1px solid var(--border); border-bottom-width:2px; border-radius: 3px; padding: 1px 5px; }
+
+  /* ================= 29. DIFF VIEWER ================= */
+  .diff-block{ font-family: var(--mono); font-size: 12px; background: var(--panel); border: 1px solid var(--border-soft); border-radius: 3px; overflow:hidden; }
+  .diff-block .d-line{ padding: 2px 12px; white-space:pre; }
+  .diff-block .d-add{ background: rgba(107,193,122,0.1); color: var(--green); }
+  .diff-block .d-rem{ background: rgba(224,102,92,0.1); color: var(--red); }
+  .diff-block .d-ctx{ color: var(--text-faint); }
+
+  /* ================= 30. LOGIN FORM ================= */
+  .login-box{ max-width: 320px; border: 1px solid var(--border-soft); border-radius: 4px; padding: 20px; background: var(--panel); }
+  .login-box .l-head{ font-family: var(--mono); font-size: 12.5px; color: var(--text-faint); margin-bottom: 14px; }
+  .login-box .l-head .p1{ color: var(--green); }
+
+  .toast{
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--panel);
+    border: 1px solid var(--cyan); color: var(--cyan); font-family: var(--mono); font-size: 12px; padding: 8px 14px;
+    border-radius: 3px; opacity: 0; pointer-events: none; transition: all 0.25s ease;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); z-index: 200;
+  }
+  .toast.show{ opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer{
+    max-width: 920px; margin: 30px auto 0; display:flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    font-family: var(--mono); font-size: 10.5px; color: var(--text-faint);
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+</style>
+</head>
+<body data-theme="dark">
+
+  <div class="topbar">
+    <span>steve0.dev / ui-kit-2</span>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle light/dark theme">◐</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="terminal">
+      <div class="term-chrome">
+        <div class="term-chrome-left">
+          <span class="tux">🐧</span>
+          <span class="term-title">steve0@stuff: ~/ui-kit-2 — bash</span>
+        </div>
+        <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+      </div>
+
+      <div class="term-body">
+        <div class="term-line"><span class="p1">steve0</span><span style="color:var(--text-faint)">@</span><span class="p2">stuff</span><span style="color:var(--text-faint)">:</span><span class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="cmd" id="typed"></span><span class="block-cursor"></span></div>
+        <p class="term-sub">part two — 16 more components (15–30), continuing off ui-kit.html. same tokens, so the two files are drop-in compatible with each other and with ~/stuff.</p>
+
+        <!-- 15. NOTIFICATIONS -->
+        <section class="kit-section" id="notifications">
+          <div class="kit-head"><span class="kit-num">15</span><h2>notification stack</h2><span class="cmd-prompt">.notif</span></div>
+          <div class="notif-stack">
+            <div class="notif n-ok"><span class="n-icon">✓</span><span class="n-body"><span class="n-title">deploy succeeded</span>build #204 is live on main.</span><button class="n-close">×</button></div>
+            <div class="notif n-info"><span class="n-icon">i</span><span class="n-body"><span class="n-title">new comment</span>steve0 replied on your entry.</span><button class="n-close">×</button></div>
+            <div class="notif n-err"><span class="n-icon">!</span><span class="n-body"><span class="n-title">upload failed</span>connection dropped at 64%. retry?</span><button class="n-close">×</button></div>
+          </div>
+          <button class="snip-btn" data-snip="notifications">⧉ copy markup</button>
+        </section>
+
+        <!-- 16. DROPDOWN -->
+        <section class="kit-section" id="dropdown">
+          <div class="kit-head"><span class="kit-num">16</span><h2>dropdown menu</h2><span class="cmd-prompt">.dropdown</span></div>
+          <div class="dropdown" id="demoDropdown">
+            <button class="btn btn-ghost btn-sm" id="dropdownTrigger">actions ▾</button>
+            <div class="dropdown-menu">
+              <a href="#">✎ edit entry</a>
+              <a href="#">⧉ duplicate</a>
+              <a href="#">⇩ export json</a>
+              <div class="div"></div>
+              <button class="danger">rm delete</button>
+            </div>
+          </div>
+          <button class="snip-btn" data-snip="dropdown">⧉ copy markup</button>
+        </section>
+
+        <!-- 17. COMMAND PALETTE -->
+        <section class="kit-section" id="cmdk">
+          <div class="kit-head"><span class="kit-num">17</span><h2>command palette</h2><span class="cmd-prompt">.cmdk-overlay</span></div>
+          <div class="demo-grid">
+            <button class="btn btn-secondary btn-sm" id="openCmdk">⌘K open palette</button>
+          </div>
+          <div class="cmdk-overlay" id="cmdkOverlay">
+            <div class="cmdk-box">
+              <div class="cmdk-input-row"><span class="prompt-chevron">$</span><input class="cmdk-input" placeholder="type a command or search…" autocomplete="off"></div>
+              <div class="cmdk-results">
+                <div class="cmdk-item sel"><span>go to ~/stuff</span><span class="path-hint">/stuff</span></div>
+                <div class="cmdk-item"><span>go to ~/ui-kit</span><span class="path-hint">/ui-kit</span></div>
+                <div class="cmdk-item"><span>toggle theme</span><span class="path-hint">⇧T</span></div>
+                <div class="cmdk-item"><span>new entry</span><span class="path-hint">n</span></div>
+              </div>
+            </div>
+          </div>
+          <button class="snip-btn" data-snip="cmdk">⧉ copy markup</button>
+        </section>
+
+        <!-- 18. FILE TREE -->
+        <section class="kit-section" id="filetree">
+          <div class="kit-head"><span class="kit-num">18</span><h2>file tree</h2><span class="cmd-prompt">.filetree</span></div>
+          <div class="filetree" style="margin-bottom:14px;">
+            <ul>
+              <li class="ft-dir"><div class="ft-row"><span class="ft-icon">▾</span><span class="ft-name">made/</span></div>
+                <ul>
+                  <li class="ft-file"><div class="ft-row"><span class="ft-icon">•</span><span class="ft-name">pastebin.html</span><span class="ft-meta">1.2kb</span></div></li>
+                  <li class="ft-file"><div class="ft-row"><span class="ft-icon">•</span><span class="ft-name">clock-app.html</span><span class="ft-meta">640b</span></div></li>
+                </ul>
+              </li>
+              <li class="ft-dir"><div class="ft-row"><span class="ft-icon">▸</span><span class="ft-name">archived/</span></div></li>
+              <li class="ft-file"><div class="ft-row"><span class="ft-icon">•</span><span class="ft-name">index.html</span><span class="ft-meta">6.1kb</span></div></li>
+            </ul>
+          </div>
+          <button class="snip-btn" data-snip="filetree">⧉ copy markup</button>
+        </section>
+
+        <!-- 19. LOG / TIMELINE -->
+        <section class="kit-section" id="log-timeline">
+          <div class="kit-head"><span class="kit-num">19</span><h2>log viewer &amp; timeline</h2><span class="cmd-prompt">.log-view / .timeline</span></div>
+          <div class="log-view" style="margin-bottom:16px;">
+            <div><span class="ln">01</span><span class="lvl-info">[info]</span> starting build…</div>
+            <div><span class="ln">02</span><span class="lvl-ok">[ok]</span> deps installed in 3.2s</div>
+            <div><span class="ln">03</span><span class="lvl-warn">[warn]</span> unused variable `role` in stuff.html:412</div>
+            <div><span class="ln">04</span><span class="lvl-err">[err]</span> connection refused: paste.steve0.dev:443</div>
+            <div><span class="ln">05</span><span class="lvl-info">[info]</span> retrying (1/3)…</div>
+            <div><span class="ln">06</span><span class="lvl-ok">[ok]</span> build finished in 8.7s</div>
+          </div>
+          <div class="timeline">
+            <div class="timeline-item"><div class="t-time">09:12</div><div class="t-title">deploy started</div><div class="t-body">triggered by push to main.</div></div>
+            <div class="timeline-item"><div class="t-time">09:13</div><div class="t-title">tests passed</div><div class="t-body">all 12 checks green.</div></div>
+            <div class="timeline-item"><div class="t-time">09:14</div><div class="t-title">live</div><div class="t-body">rolled out to steve0.dev.</div></div>
+          </div>
+          <button class="snip-btn" data-snip="log-timeline" style="margin-top:14px;">⧉ copy markup</button>
+        </section>
+
+        <!-- 20. PRICING CARDS -->
+        <section class="kit-section" id="pricing">
+          <div class="kit-head"><span class="kit-num">20</span><h2>pricing / plan cards</h2><span class="cmd-prompt">.plan-card</span></div>
+          <div class="demo-grid cols-3">
+            <div class="plan-card">
+              <span class="p-name">guest</span>
+              <div class="p-price">$0<span>/mo</span></div>
+              <ul><li>read + execute</li><li>public entries only</li><li>no write bit</li></ul>
+              <button class="btn btn-ghost btn-sm">current plan</button>
+            </div>
+            <div class="plan-card featured">
+              <span class="p-name">admin</span>
+              <div class="p-price">$6<span>/mo</span></div>
+              <ul><li>everything in guest</li><li>write + delete</li><li>private entries</li><li>sudo access</li></ul>
+              <button class="btn btn-primary btn-sm">upgrade</button>
+            </div>
+            <div class="plan-card">
+              <span class="p-name">root</span>
+              <div class="p-price">custom</div>
+              <ul><li>everything in admin</li><li>multi-user</li><li>audit log</li></ul>
+              <button class="btn btn-ghost btn-sm">contact</button>
+            </div>
+          </div>
+          <button class="snip-btn" data-snip="pricing">⧉ copy markup</button>
+        </section>
+
+        <!-- 21. RATING -->
+        <section class="kit-section" id="rating">
+          <div class="kit-head"><span class="kit-num">21</span><h2>rating</h2><span class="cmd-prompt">.rating</span></div>
+          <div class="demo-grid" style="align-items:center;">
+            <span class="rating"><span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span>★</span><span class="rating-text">4.2 / 5 · 38 ratings</span></span>
+          </div>
+          <button class="snip-btn" data-snip="rating">⧉ copy markup</button>
+        </section>
+
+        <!-- 22. UPLOAD -->
+        <section class="kit-section" id="upload">
+          <div class="kit-head"><span class="kit-num">22</span><h2>file upload / dropzone</h2><span class="cmd-prompt">.dropzone</span></div>
+          <div class="dropzone" style="max-width:420px;">
+            <div class="dz-icon">⇧</div>
+            drag a file here, or click to browse<br><span style="font-size:10.5px;">max 10mb</span>
+          </div>
+          <div class="upload-row" style="max-width:420px;">
+            <span class="u-name">screenshot.png</span>
+            <div class="u-bar"><div class="u-bar-fill"></div></div>
+            <span style="font-size:10.5px; color:var(--text-faint);">64%</span>
+          </div>
+          <button class="snip-btn" data-snip="upload" style="margin-top:14px;">⧉ copy markup</button>
+        </section>
+
+        <!-- 23. STEPPER -->
+        <section class="kit-section" id="stepper">
+          <div class="kit-head"><span class="kit-num">23</span><h2>stepper / wizard</h2><span class="cmd-prompt">.stepper</span></div>
+          <div class="stepper" style="margin-bottom:14px;">
+            <div class="step done"><span class="s-circ">✓</span><span class="s-label">account</span></div>
+            <div class="step-sep done"></div>
+            <div class="step current"><span class="s-circ">2</span><span class="s-label">details</span></div>
+            <div class="step-sep"></div>
+            <div class="step"><span class="s-circ">3</span><span class="s-label">confirm</span></div>
+          </div>
+          <button class="snip-btn" data-snip="stepper">⧉ copy markup</button>
+        </section>
+
+        <!-- 24. CHAT -->
+        <section class="kit-section" id="chat">
+          <div class="kit-head"><span class="kit-num">24</span><h2>chat bubbles</h2><span class="cmd-prompt">.chat-thread</span></div>
+          <div class="chat-thread" style="margin-bottom:14px;">
+            <div class="chat-row"><span class="avatar">A</span><div><div class="chat-bubble">is the pastebin link still working for you?</div><div class="chat-meta">alice · 09:41</div></div></div>
+            <div class="chat-row self"><span class="avatar">S0</span><div><div class="chat-bubble">yep, just tested it. should be fine now.</div><div class="chat-meta">you · 09:43</div></div></div>
+          </div>
+          <button class="snip-btn" data-snip="chat">⧉ copy markup</button>
+        </section>
+
+        <!-- 25. COMMENTS -->
+        <section class="kit-section" id="comments">
+          <div class="kit-head"><span class="kit-num">25</span><h2>comment thread</h2><span class="cmd-prompt">.comment</span></div>
+          <div style="margin-bottom:14px;">
+            <div class="comment">
+              <span class="avatar">A</span>
+              <div class="c-body">
+                <div class="c-head"><span class="c-user">alice</span><span class="c-time">2h ago</span></div>
+                <div class="c-text">this is exactly the kind of tool i wish more people bothered to make public. clean.</div>
+                <div class="c-actions"><button>reply</button><button>▲ 4</button></div>
+                <div class="comment-reply">
+                  <div class="comment">
+                    <span class="avatar">S0</span>
+                    <div class="c-body">
+                      <div class="c-head"><span class="c-user">steve0</span><span class="c-time">1h ago</span></div>
+                      <div class="c-text">appreciate it — was tired of losing links in discord DMs to myself.</div>
+                      <div class="c-actions"><button>reply</button><button>▲ 2</button></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="snip-btn" data-snip="comments">⧉ copy markup</button>
+        </section>
+
+        <!-- 26. SKELETON -->
+        <section class="kit-section" id="skeleton">
+          <div class="kit-head"><span class="kit-num">26</span><h2>skeleton loader</h2><span class="cmd-prompt">.skel</span></div>
+          <div class="demo-grid" style="align-items:center; margin-bottom:14px;">
+            <div class="skel skel-avatar"></div>
+            <div style="flex:1; min-width:200px;">
+              <div class="skel skel-line" style="width:60%"></div>
+              <div class="skel skel-line" style="width:90%"></div>
+              <div class="skel skel-line" style="width:40%; margin-bottom:0;"></div>
+            </div>
+          </div>
+          <button class="snip-btn" data-snip="skeleton">⧉ copy markup</button>
+        </section>
+
+        <!-- 27. SPARKLINE -->
+        <section class="kit-section" id="sparkline">
+          <div class="kit-head"><span class="kit-num">27</span><h2>sparkline / mini chart</h2><span class="cmd-prompt">.sparkline-wrap</span></div>
+          <div class="sparkline-wrap" style="margin-bottom:14px;">
+            <div class="spark-figures"><div class="sf-val">1,204</div><div class="sf-label">visitors / 7d</div></div>
+            <svg width="140" height="40" viewBox="0 0 140 40">
+              <polyline points="0,30 20,25 40,28 60,15 80,18 100,8 120,12 140,4" fill="none" stroke="var(--cyan)" stroke-width="2"/>
+            </svg>
+          </div>
+          <button class="snip-btn" data-snip="sparkline">⧉ copy markup</button>
+        </section>
+
+        <!-- 28. SHORTCUTS PANEL -->
+        <section class="kit-section" id="shortcuts">
+          <div class="kit-head"><span class="kit-num">28</span><h2>keyboard shortcuts panel</h2><span class="cmd-prompt">.kbd-panel</span></div>
+          <div class="kbd-panel" style="margin-bottom:14px;">
+            <div class="kbd-row"><span class="k-desc">filter list</span><kbd>/</kbd></div>
+            <div class="kbd-row"><span class="k-desc">new entry</span><kbd>n</kbd></div>
+            <div class="kbd-row"><span class="k-desc">clear / close</span><kbd>esc</kbd></div>
+            <div class="kbd-row"><span class="k-desc">command palette</span><kbd>⌘</kbd><kbd>K</kbd></div>
+            <div class="kbd-row"><span class="k-desc">toggle theme</span><kbd>⇧</kbd><kbd>T</kbd></div>
+            <div class="kbd-row"><span class="k-desc">go to top</span><kbd>g</kbd><kbd>g</kbd></div>
+          </div>
+          <button class="snip-btn" data-snip="shortcuts">⧉ copy markup</button>
+        </section>
+
+        <!-- 29. DIFF -->
+        <section class="kit-section" id="diff">
+          <div class="kit-head"><span class="kit-num">29</span><h2>diff viewer</h2><span class="cmd-prompt">.diff-block</span></div>
+          <div class="diff-block" style="margin-bottom:14px;">
+            <div class="d-line d-ctx">  const role = "guest";</div>
+            <div class="d-line d-rem">- const canWrite = false;</div>
+            <div class="d-line d-add">+ const canWrite = role === "admin";</div>
+            <div class="d-line d-ctx">  render();</div>
+          </div>
+          <button class="snip-btn" data-snip="diff">⧉ copy markup</button>
+        </section>
+
+        <!-- 30. LOGIN FORM -->
+        <section class="kit-section" id="login">
+          <div class="kit-head"><span class="kit-num">30</span><h2>login form</h2><span class="cmd-prompt">.login-box</span></div>
+          <div class="login-box" style="margin-bottom:14px;">
+            <div class="l-head"><span class="p1">steve0</span>@stuff login:</div>
+            <div class="field" style="margin-bottom:10px;"><label for="lg-u">username</label><input type="text" id="lg-u" placeholder="steve0"></div>
+            <div class="field" style="margin-bottom:14px;"><label for="lg-p">password</label><input type="password" id="lg-p" placeholder="••••••••"></div>
+            <button class="btn btn-primary" style="width:100%; justify-content:center;">sign in</button>
+          </div>
+          <button class="snip-btn" data-snip="login">⧉ copy markup</button>
+        </section>
+
+        <div class="term-line" style="margin-top:6px;"><span class="p1">steve0</span><span style="color:var(--text-faint)">@</span><span class="p2">stuff</span><span style="color:var(--text-faint)">:</span><span class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="block-cursor"></span></div>
+      </div>
+    </div>
+
+    <footer>
+      <span>16 more components (15–30) · part two of the kit</span>
+      <span id="buildStamp"></span>
+    </footer>
+  </div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const typedEl = document.getElementById('typed');
+  const cmdText = "cat components/*.html --page=2";
+  let ci = 0;
+  (function typeChar(){
+    if(ci <= cmdText.length){ typedEl.textContent = cmdText.slice(0, ci); ci++; setTimeout(typeChar, 26 + Math.random()*32); }
+  })();
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const current = document.body.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.body.setAttribute('data-theme', next);
+    document.getElementById('themeToggle').textContent = next === 'dark' ? '◐' : '◑';
+  });
+
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  // notifications dismiss
+  document.querySelectorAll('.notif .n-close').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.notif').remove());
+  });
+
+  // dropdown
+  const dropdown = document.getElementById('demoDropdown');
+  document.getElementById('dropdownTrigger').addEventListener('click', (e) => {
+    e.stopPropagation();
+    dropdown.classList.toggle('open');
+  });
+  document.addEventListener('click', () => dropdown.classList.remove('open'));
+
+  // command palette
+  const cmdkOverlay = document.getElementById('cmdkOverlay');
+  document.getElementById('openCmdk').addEventListener('click', () => {
+    cmdkOverlay.classList.add('open');
+    cmdkOverlay.querySelector('.cmdk-input').focus();
+  });
+  cmdkOverlay.addEventListener('click', e => { if(e.target === cmdkOverlay) cmdkOverlay.classList.remove('open'); });
+  document.addEventListener('keydown', e => {
+    if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); cmdkOverlay.classList.add('open'); cmdkOverlay.querySelector('.cmdk-input').focus(); }
+    if(e.key === 'Escape') cmdkOverlay.classList.remove('open');
+  });
+  cmdkOverlay.querySelectorAll('.cmdk-item').forEach(item => {
+    item.addEventListener('click', () => { cmdkOverlay.classList.remove('open'); showToast('navigating…'); });
+  });
+
+  // filetree toggle
+  document.querySelectorAll('.filetree .ft-dir > .ft-row').forEach(row => {
+    row.addEventListener('click', () => {
+      const li = row.parentElement;
+      const sub = li.querySelector(':scope > ul');
+      const icon = row.querySelector('.ft-icon');
+      if(!sub) return;
+      const isOpen = sub.style.display !== 'none';
+      sub.style.display = isOpen ? 'none' : '';
+      icon.textContent = isOpen ? '▸' : '▾';
+    });
+  });
+
+  // ---- snippet copy ----
+  const SNIPPETS = {
+    notifications: `<div class="notif n-ok"><span class="n-icon">✓</span><span class="n-body"><span class="n-title">deploy succeeded</span>build #204 is live.</span><button class="n-close">×</button></div>`,
+    dropdown: `<div class="dropdown">
+  <button class="btn btn-ghost btn-sm">actions ▾</button>
+  <div class="dropdown-menu">
+    <a href="#">✎ edit entry</a>
+    <a href="#">⧉ duplicate</a>
+    <div class="div"></div>
+    <button class="danger">rm delete</button>
+  </div>
+</div>
+<!-- toggle .open on .dropdown; close on outside click -->`,
+    cmdk: `<div class="cmdk-overlay" id="cmdkOverlay">
+  <div class="cmdk-box">
+    <div class="cmdk-input-row"><span class="prompt-chevron">$</span><input class="cmdk-input" placeholder="type a command…"></div>
+    <div class="cmdk-results">
+      <div class="cmdk-item sel"><span>go to ~/stuff</span><span class="path-hint">/stuff</span></div>
+    </div>
+  </div>
+</div>
+<!-- bind ⌘K / ctrl+K to add .open -->`,
+    filetree: `<ul class="filetree">
+  <li class="ft-dir"><div class="ft-row"><span class="ft-icon">▾</span><span class="ft-name">made/</span></div>
+    <ul><li class="ft-file"><div class="ft-row"><span class="ft-icon">•</span><span class="ft-name">pastebin.html</span><span class="ft-meta">1.2kb</span></div></li></ul>
+  </li>
+</ul>`,
+    'log-timeline': `<div class="log-view">
+  <div><span class="ln">01</span><span class="lvl-info">[info]</span> starting build…</div>
+  <div><span class="ln">02</span><span class="lvl-ok">[ok]</span> deps installed</div>
+</div>
+
+<div class="timeline">
+  <div class="timeline-item"><div class="t-time">09:12</div><div class="t-title">deploy started</div><div class="t-body">triggered by push.</div></div>
+</div>`,
+    pricing: `<div class="plan-card featured">
+  <span class="p-name">admin</span>
+  <div class="p-price">$6<span>/mo</span></div>
+  <ul><li>write + delete</li><li>private entries</li></ul>
+  <button class="btn btn-primary btn-sm">upgrade</button>
+</div>`,
+    rating: `<span class="rating">
+  <span class="on">★</span><span class="on">★</span><span class="on">★</span><span class="on">★</span><span>★</span>
+  <span class="rating-text">4.2 / 5 · 38 ratings</span>
+</span>`,
+    upload: `<div class="dropzone">
+  <div class="dz-icon">⇧</div>
+  drag a file here, or click to browse
+</div>
+<div class="upload-row">
+  <span class="u-name">screenshot.png</span>
+  <div class="u-bar"><div class="u-bar-fill" style="width:64%"></div></div>
+  <span>64%</span>
+</div>`,
+    stepper: `<div class="stepper">
+  <div class="step done"><span class="s-circ">✓</span><span class="s-label">account</span></div>
+  <div class="step-sep done"></div>
+  <div class="step current"><span class="s-circ">2</span><span class="s-label">details</span></div>
+  <div class="step-sep"></div>
+  <div class="step"><span class="s-circ">3</span><span class="s-label">confirm</span></div>
+</div>`,
+    chat: `<div class="chat-thread">
+  <div class="chat-row"><span class="avatar">A</span><div><div class="chat-bubble">message text</div><div class="chat-meta">alice · 09:41</div></div></div>
+  <div class="chat-row self"><span class="avatar">S0</span><div><div class="chat-bubble">reply text</div><div class="chat-meta">you · 09:43</div></div></div>
+</div>`,
+    comments: `<div class="comment">
+  <span class="avatar">A</span>
+  <div class="c-body">
+    <div class="c-head"><span class="c-user">alice</span><span class="c-time">2h ago</span></div>
+    <div class="c-text">comment text here.</div>
+    <div class="c-actions"><button>reply</button><button>▲ 4</button></div>
+  </div>
+</div>`,
+    skeleton: `<div class="skel skel-avatar"></div>
+<div class="skel skel-line" style="width:60%"></div>
+<div class="skel skel-line" style="width:90%"></div>`,
+    sparkline: `<div class="sparkline-wrap">
+  <div class="spark-figures"><div class="sf-val">1,204</div><div class="sf-label">visitors / 7d</div></div>
+  <svg width="140" height="40" viewBox="0 0 140 40">
+    <polyline points="0,30 20,25 40,28 60,15 80,18 100,8 120,12 140,4" fill="none" stroke="var(--cyan)" stroke-width="2"/>
+  </svg>
+</div>`,
+    shortcuts: `<div class="kbd-panel">
+  <div class="kbd-row"><span class="k-desc">filter list</span><kbd>/</kbd></div>
+  <div class="kbd-row"><span class="k-desc">new entry</span><kbd>n</kbd></div>
+</div>`,
+    diff: `<div class="diff-block">
+  <div class="d-line d-ctx">  const role = "guest";</div>
+  <div class="d-line d-rem">- const canWrite = false;</div>
+  <div class="d-line d-add">+ const canWrite = role === "admin";</div>
+</div>`,
+    login: `<div class="login-box">
+  <div class="l-head"><span class="p1">steve0</span>@stuff login:</div>
+  <div class="field"><label for="u">username</label><input type="text" id="u"></div>
+  <div class="field"><label for="p">password</label><input type="password" id="p"></div>
+  <button class="btn btn-primary" style="width:100%; justify-content:center;">sign in</button>
+</div>`
+  };
+
+  document.querySelectorAll('.snip-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const key = btn.dataset.snip;
+      const text = SNIPPETS[key] || '';
+      await navigator.clipboard.writeText(text);
+      showToast('markup copied — ' + key);
+    });
+  });
+
+  document.getElementById('buildStamp').textContent =
+    'rendered ' + new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+</script>
+</body>
+</html>

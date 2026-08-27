@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>~/ui-kit-3 — landing blocks</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐧</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0d10;
+            --bg-alt: #08090b;
+            --panel: #111417;
+            --panel-hover: #161a1e;
+            --border: #262b31;
+            --border-soft: #1c2024;
+            --text: #d6dbe0;
+            --text-dim: #7d8790;
+            --text-faint: #4d555d;
+            --amber: #e0a458;
+            --amber-dim: #a97b3f;
+            --cyan: #56c2d6;
+            --cyan-dim: #3a8a99;
+            --green: #6bc17a;
+            --red: #e0665c;
+            --violet: #a68cd6;
+            --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
+            --sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        [data-theme="light"] {
+            --bg: #eeece4;
+            --bg-alt: #e4e1d6;
+            --panel: #f8f6ef;
+            --panel-hover: #f1efe6;
+            --border: #d3cebb;
+            --border-soft: #ddd8c7;
+            --text: #24221d;
+            --text-dim: #635e50;
+            --text-faint: #9a927c;
+            --amber: #a86a24;
+            --amber-dim: #85541c;
+            --cyan: #1f7f8f;
+            --cyan-dim: #17606c;
+            --green: #3f7f4c;
+            --red: #a8402f;
+            --violet: #6d54a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            min-height: 100vh;
+            line-height: 1.5;
+            transition: background 0.3s ease, color 0.3s ease;
+            -webkit-font-smoothing: antialiased;
+            padding: 40px 18px 80px;
+        }
+
+        ::selection {
+            background: var(--amber);
+            color: var(--bg-alt);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+        .wrap {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 920px;
+            margin: 0 auto 14px;
+            font-family: var(--mono);
+            font-size: 11.5px;
+            color: var(--text-faint);
+        }
+
+        .icon-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            width: 26px;
+            height: 22px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            color: var(--text);
+            border-color: var(--amber-dim);
+        }
+
+        .icon-btn:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        a:focus-visible {
+            outline: 1px solid var(--amber);
+            outline-offset: 2px;
+        }
+
+        .terminal {
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.7);
+        }
+
+        .term-chrome {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 10px 7px 12px;
+            border-bottom: 1px solid var(--border-soft);
+            background: var(--panel);
+        }
+
+        .term-chrome-left {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .term-chrome-left .tux {
+            font-size: 12px;
+            filter: grayscale(1) contrast(1.4);
+            opacity: .85;
+        }
+
+        .term-title {
+            font-family: var(--mono);
+            font-size: 11.5px;
+            color: var(--text-dim);
+        }
+
+        .term-winctl {
+            display: flex;
+            gap: 2px;
+        }
+
+        .term-winctl span {
+            width: 22px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--text-faint);
+            border-radius: 2px;
+        }
+
+        .term-winctl span:hover {
+            background: var(--border-soft);
+            color: var(--text);
+        }
+
+        .term-winctl span.close:hover {
+            background: var(--red);
+            color: var(--bg-alt);
+        }
+
+        .term-body {
+            padding: 22px 22px 20px;
+            font-family: var(--mono);
+            font-size: 13.5px;
+        }
+
+        .term-line {
+            color: var(--text-dim);
+            margin-bottom: 2px;
+        }
+
+        .term-line .p1 {
+            color: var(--green);
+        }
+
+        .term-line .p2 {
+            color: var(--cyan);
+        }
+
+        .term-line .path {
+            color: var(--amber);
+        }
+
+        .block-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background: var(--text);
+            vertical-align: -2px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .term-sub {
+            margin: 8px 0 30px;
+            color: var(--text-faint);
+            font-family: var(--sans);
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 62ch;
+        }
+
+        .kit-section {
+            margin-bottom: 50px;
+        }
+
+        .kit-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .kit-head {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .kit-head h2 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            letter-spacing: 0.01em;
+        }
+
+        .kit-head .kit-num {
+            color: var(--text-faint);
+            font-size: 11px;
+        }
+
+        .kit-head .cmd-prompt {
+            color: var(--text-faint);
+            font-size: 12.5px;
+        }
+
+        .snip-btn {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            color: var(--text-faint);
+            background: transparent;
+            border: 1px solid var(--border-soft);
+            border-radius: 3px;
+            padding: 2px 7px;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .snip-btn:hover {
+            color: var(--cyan);
+            border-color: var(--cyan-dim);
+        }
+
+        .btn {
+            font-family: var(--mono);
+            font-size: 12.5px;
+            font-weight: 600;
+            border-radius: 3px;
+            padding: 8px 16px;
+            cursor: pointer;
+            letter-spacing: 0.01em;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+            border: 1px solid transparent;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--amber);
+            color: var(--bg-alt);
+            border-color: var(--amber);
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.12);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-dim);
+            border-color: var(--border);
+        }
+
+        .btn-ghost:hover {
+            color: var(--text);
+            border-color: var(--text-faint);
+        }
+
+        .btn-sm {
+            font-size: 11px;
+            padding: 5px 11px;
+        }
+
+        .badge {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 3px;
+            border: 1px solid transparent;
+        }
+
+        .badge-green {
+            background: rgba(107, 193, 122, 0.12);
+            color: var(--green);
+            border-color: rgba(107, 193, 122, 0.3);
+        }
+
+        .badge-amber {
+            background: rgba(224, 164, 88, 0.12);
+            color: var(--amber);
+            border-color: rgba(224, 164, 88, 0.3);
+        }
+
+        .badge-dim {
+            background: var(--panel);
+            color: var(--text-faint);
+            border-color: var(--border);
+        }
+
+        .avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--cyan);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* ============ 31. HERO ============ */
+        .hero {
+            padding: 10px 4px 30px;
+        }
+
+        .hero .h-boot {
+            font-family: var(--mono);
+            font-size: 11.5px;
+            color: var(--text-faint);
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .hero .h-boot .ok {
+            color: var(--green);
+        }
+
+        .hero h1 {
+            font-family: var(--mono);
+            font-size: clamp(26px, 4.5vw, 40px);
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 .accent {
+            color: var(--amber);
+        }
+
+        .hero .h-sub {
+            font-family: var(--sans);
+            font-size: 14.5px;
+            color: var(--text-dim);
+            max-width: 56ch;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .hero .h-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hero .h-meta {
+            margin-top: 18px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+
+        .hero .h-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ============ 32. ABOUT / BIO ============ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width:560px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .about-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 6px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono);
+            font-size: 30px;
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .about-body p {
+            font-family: var(--sans);
+            font-size: 13.5px;
+            color: var(--text-dim);
+            line-height: 1.75;
+            margin-bottom: 10px;
+        }
+
+        .about-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-body .a-name {
+            font-family: var(--mono);
+            font-size: 15px;
+            color: var(--text);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .about-body .a-role {
+            font-family: var(--mono);
+            font-size: 11.5px;
+            color: var(--text-faint);
+            margin-bottom: 12px;
+        }
+
+        /* ============ 33. PROJECT GRID ============ */
+        .proj-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width:640px) {
+            .proj-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .proj-card {
+            border: 1px solid var(--border-soft);
+            border-radius: 4px;
+            padding: 16px;
+            background: var(--panel);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-decoration: none;
+            transition: all .15s ease;
+        }
+
+        .proj-card:hover {
+            border-color: var(--amber-dim);
+            background: var(--panel-hover);
+            transform: translateY(-1px);
+        }
+
+        .proj-card .pc-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .proj-card .pc-name {
+            font-family: var(--mono);
+            font-size: 13.5px;
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .proj-card .pc-desc {
+            font-family: var(--sans);
+            font-size: 12.5px;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .proj-card .pc-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 2px;
+        }
+
+        .proj-card .pc-tag {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--text-faint);
+            border: 1px solid var(--border-soft);
+            border-radius: 3px;
+            padding: 1px 6px;
+        }
+
+        /* ============ 34. STACK / TOOLBELT ============ */
+        .stack-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .stack-chip {
+            font-family: var(--mono);
+            font-size: 11.5px;
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 6px 11px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--panel);
+        }
+
+        .stack-chip .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+        }
+
+        .stack-chip.learning .dot {
+            background: var(--amber);
+        }
+
+        .stack-chip.retired .dot {
+            background: var(--text-faint);
+        }
+
+        /* ============ 35. "now" / uses PANEL ============ */
+        .now-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width:640px) {
+            .now-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .now-col h3 {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .now-col h3::before {
+            content: "> ";
+            color: var(--text-faint);
+        }
+
+        .now-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .now-col li {
+            font-family: var(--sans);
+            font-size: 12.5px;
+            color: var(--text-dim);
+            display: flex;
+            gap: 8px;
+        }
+
+        .now-col li .k {
+            font-family: var(--mono);
+            color: var(--text-faint);
+            font-size: 11px;
+            min-width: 62px;
+            flex-shrink: 0;
+        }
+
+        /* ============ 36. GUESTBOOK ============ */
+        .guestbook {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .gb-entry {
+            display: flex;
+            gap: 10px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .gb-entry:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .gb-entry .gb-head {
+            display: flex;
+            gap: 8px;
+            align-items: baseline;
+            font-family: var(--mono);
+            font-size: 12px;
+        }
+
+        .gb-entry .gb-user {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .gb-entry .gb-time {
+            color: var(--text-faint);
+            font-size: 10.5px;
+        }
+
+        .gb-entry .gb-text {
+            font-family: var(--sans);
+            font-size: 12.5px;
+            color: var(--text-dim);
+            margin-top: 3px;
+            line-height: 1.6;
+        }
+
+        .gb-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .gb-form input,
+        .gb-form textarea {
+            width: 100%;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            padding: 8px 10px;
+            color: var(--text);
+            font-size: 12.5px;
+            font-family: var(--mono);
+        }
+
+        .gb-form input:focus,
+        .gb-form textarea:focus {
+            outline: none;
+            border-color: var(--amber-dim);
+        }
+
+        .gb-form textarea {
+            min-height: 56px;
+            resize: vertical;
+        }
+
+        /* ============ 37. SOCIAL / CONTACT ROW ============ */
+        .social-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .social-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--text-dim);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 8px 13px;
+            text-decoration: none;
+            transition: all .15s ease;
+        }
+
+        .social-chip:hover {
+            color: var(--text);
+            border-color: var(--cyan-dim);
+            background: rgba(86, 194, 214, 0.06);
+        }
+
+        .social-chip .s-icon {
+            color: var(--text-faint);
+        }
+
+        .social-chip:hover .s-icon {
+            color: var(--cyan);
+        }
+
+        /* ============ 38. STATS STRIP ============ */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border-soft);
+            border: 1px solid var(--border-soft);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        @media (max-width:640px) {
+            .stats-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .stat-cell {
+            background: var(--panel);
+            padding: 16px 14px;
+            text-align: center;
+        }
+
+        .stat-cell .sc-val {
+            font-family: var(--mono);
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--amber);
+        }
+
+        .stat-cell .sc-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--text-faint);
+            margin-top: 4px;
+            text-transform: lowercase;
+        }
+
+        /* ============ 39. NEWSLETTER-FREE CTA (rss / follow-along) ============ */
+        .cta-box {
+            border: 1px dashed var(--border);
+            border-radius: 4px;
+            padding: 22px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cta-box .cta-icon {
+            font-size: 20px;
+            color: var(--amber);
+        }
+
+        .cta-box h3 {
+            font-family: var(--mono);
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .cta-box p {
+            font-family: var(--sans);
+            font-size: 12.5px;
+            color: var(--text-faint);
+            max-width: 42ch;
+        }
+
+        /* ============ 40. SITE FOOTER ============ */
+        .site-footer {
+            border-top: 1px solid var(--border-soft);
+            padding-top: 20px;
+        }
+
+        .sf-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width:640px) {
+            .sf-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sf-col h4 {
+            font-family: var(--mono);
+            font-size: 10.5px;
+            color: var(--text-faint);
+            text-transform: lowercase;
+            margin-bottom: 10px;
+        }
+
+        .sf-col h4::before {
+            content: "# ";
+            color: var(--green);
+        }
+
+        .sf-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sf-col a {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+
+        .sf-col a:hover {
+            color: var(--cyan);
+        }
+
+        .sf-col p {
+            font-family: var(--sans);
+            font-size: 12px;
+            color: var(--text-faint);
+            line-height: 1.6;
+        }
+
+        .sf-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-family: var(--mono);
+            font-size: 10.5px;
+            color: var(--text-faint);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--panel);
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            font-family: var(--mono);
+            font-size: 12px;
+            padding: 8px 14px;
+            border-radius: 3px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            z-index: 200;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        footer.page-foot {
+            max-width: 920px;
+            margin: 30px auto 0;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-family: var(--mono);
+            font-size: 10.5px;
+            color: var(--text-faint);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="dark">
+
+    <div class="topbar">
+        <span>steve0.dev / ui-kit-3</span>
+        <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle light/dark theme">◐</button>
+    </div>
+
+    <div class="wrap">
+        <div class="terminal">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">steve0@stuff:
+                        ~/ui-kit-3 — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+
+            <div class="term-body">
+                <div class="term-line"><span class="p1">steve0</span><span style="color:var(--text-faint)">@</span><span
+                        class="p2">stuff</span><span style="color:var(--text-faint)">:</span><span
+                        class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="cmd"
+                        id="typed"></span><span class="block-cursor"></span></div>
+                <p class="term-sub">part three — bigger, page-level sections for stitching together a whole personal
+                    landing page: hero, about, projects, guestbook, footer. nothing here is selling anything, it's just
+                    for fun.</p>
+
+                <!-- 31. HERO -->
+                <section class="kit-section" id="hero">
+                    <div class="kit-head"><span class="kit-num">31</span>
+                        <h2>hero</h2><span class="cmd-prompt">.hero</span>
+                    </div>
+                    <div class="hero">
+                        <div class="h-boot">
+                            <div><span class="ok">[ok]</span> loaded ~/.bashrc</div>
+                            <div><span class="ok">[ok]</span> mounted ~/projects (14 entries)</div>
+                            <div><span class="ok">[ok]</span> welcome back, or hello for the first time.</div>
+                        </div>
+                        <h1>hey, i'm steve — <span class="accent">i build small things<br>because it's fun.</span></h1>
+                        <p class="h-sub">no product here, no pitch. just a personal corner of the internet where i dump
+                            side projects, half-finished experiments, and whatever i was bored enough to build at 1am.
+                        </p>
+                        <div class="h-actions">
+                            <a href="#projects" class="btn btn-primary">browse ~/projects</a>
+                            <a href="#guestbook" class="btn btn-ghost">sign the guestbook</a>
+                        </div>
+                        <div class="h-meta">
+                            <span>📍 somewhere with wifi</span>
+                            <span>🕐 usually online after midnight</span>
+                            <span>☕ fueled entirely by coffee</span>
+                        </div>
+                    </div>
+                    <button class="snip-btn" data-snip="hero">⧉ copy markup</button>
+                </section>
+
+                <!-- 32. ABOUT -->
+                <section class="kit-section" id="about">
+                    <div class="kit-head"><span class="kit-num">32</span>
+                        <h2>about / bio</h2><span class="cmd-prompt">.about-grid</span>
+                    </div>
+                    <div class="about-grid">
+                        <div class="about-avatar">S0</div>
+                        <div class="about-body">
+                            <div class="a-name">steve0</div>
+                            <div class="a-role">human · hobbyist dev · collector of unfinished projects</div>
+                            <p>i mostly build stuff to solve tiny annoyances i have with my own life — a pastebin so i
+                                stop sending myself files on discord, a clock that looks the way i want, that kind of
+                                thing.</p>
+                            <p>none of it is polished on purpose. this site is the opposite of a portfolio — it's closer
+                                to a junk drawer i'm proud of.</p>
+                        </div>
+                    </div>
+                    <button class="snip-btn" data-snip="about">⧉ copy markup</button>
+                </section>
+
+                <!-- 33. PROJECT GRID -->
+                <section class="kit-section" id="projects">
+                    <div class="kit-head"><span class="kit-num">33</span>
+                        <h2>project grid</h2><span class="cmd-prompt">.proj-grid</span>
+                    </div>
+                    <div class="proj-grid">
+                        <a class="proj-card" href="#">
+                            <div class="pc-top"><span class="pc-name">pastebin</span><span
+                                    class="badge badge-green">active</span></div>
+                            <div class="pc-desc">a tiny paste tool so i stop sending myself files over discord DMs.
+                            </div>
+                            <div class="pc-tags"><span class="pc-tag">html</span><span class="pc-tag">no backend</span>
+                            </div>
+                        </a>
+                        <a class="proj-card" href="#">
+                            <div class="pc-top"><span class="pc-name">clock-app</span><span
+                                    class="badge badge-amber">wip</span></div>
+                            <div class="pc-desc">a desk clock widget with way more customization than any clock needs.
+                            </div>
+                            <div class="pc-tags"><span class="pc-tag">js</span><span class="pc-tag">canvas</span></div>
+                        </a>
+                        <a class="proj-card" href="#">
+                            <div class="pc-top"><span class="pc-name">old-blog</span><span
+                                    class="badge badge-dim">archived</span></div>
+                            <div class="pc-desc">wrote 4 posts in 2021 then forgot it existed. preserved for the bit.
+                            </div>
+                            <div class="pc-tags"><span class="pc-tag">markdown</span></div>
+                        </a>
+                        <a class="proj-card" href="#">
+                            <div class="pc-top"><span class="pc-name">this site</span><span
+                                    class="badge badge-green">active</span></div>
+                            <div class="pc-desc">the terminal-themed page you're looking at right now. very meta.</div>
+                            <div class="pc-tags"><span class="pc-tag">html</span><span class="pc-tag">css</span></div>
+                        </a>
+                    </div>
+                    <button class="snip-btn" data-snip="projects">⧉ copy markup</button>
+                </section>
+
+                <!-- 34. STACK -->
+                <section class="kit-section" id="stack">
+                    <div class="kit-head"><span class="kit-num">34</span>
+                        <h2>stack / toolbelt</h2><span class="cmd-prompt">.stack-chip</span>
+                    </div>
+                    <div class="stack-row">
+                        <span class="stack-chip"><span class="dot"></span>html/css</span>
+                        <span class="stack-chip"><span class="dot"></span>vanilla js</span>
+                        <span class="stack-chip learning"><span class="dot"></span>rust (learning)</span>
+                        <span class="stack-chip"><span class="dot"></span>neovim</span>
+                        <span class="stack-chip retired"><span class="dot"></span>jquery (retired)</span>
+                    </div>
+                    <button class="snip-btn" data-snip="stack">⧉ copy markup</button>
+                </section>
+
+                <!-- 35. NOW / USES -->
+                <section class="kit-section" id="now">
+                    <div class="kit-head"><span class="kit-num">35</span>
+                        <h2>"now" / uses panel</h2><span class="cmd-prompt">.now-panel</span>
+                    </div>
+                    <div class="now-panel">
+                        <div class="now-col">
+                            <h3>right now</h3>
+                            <ul>
+                                <li><span class="k">building</span> a tiny url shortener, badly</li>
+                                <li><span class="k">reading</span> the sqlite source, for fun somehow</li>
+                                <li><span class="k">listening</span> to whatever's in the shuffle</li>
+                            </ul>
+                        </div>
+                        <div class="now-col">
+                            <h3>daily driver</h3>
+                            <ul>
+                                <li><span class="k">editor</span> neovim, obviously</li>
+                                <li><span class="k">terminal</span> alacritty + tmux</li>
+                                <li><span class="k">os</span> whatever distro broke least this week</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button class="snip-btn" data-snip="now">⧉ copy markup</button>
+                </section>
+
+                <!-- 36. GUESTBOOK -->
+                <section class="kit-section" id="guestbook">
+                    <div class="kit-head"><span class="kit-num">36</span>
+                        <h2>guestbook</h2><span class="cmd-prompt">.guestbook</span>
+                    </div>
+                    <div class="guestbook" style="margin-bottom:16px;">
+                        <div class="gb-entry">
+                            <span class="avatar">A</span>
+                            <div>
+                                <div class="gb-head"><span class="gb-user">alice</span><span class="gb-time">3 days
+                                        ago</span></div>
+                                <div class="gb-text">found this through a friend's discord. the pastebin tool is
+                                    genuinely useful, stealing the idea.</div>
+                            </div>
+                        </div>
+                        <div class="gb-entry">
+                            <span class="avatar">?</span>
+                            <div>
+                                <div class="gb-head"><span class="gb-user">anonymous</span><span class="gb-time">1 week
+                                        ago</span></div>
+                                <div class="gb-text">the terminal theme is so real. more sites should look like this.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gb-form">
+                        <input type="text" placeholder="your name (or leave blank)">
+                        <textarea placeholder="say something nice, or don't"></textarea>
+                        <button class="btn btn-primary btn-sm" style="align-self:flex-start;">sign guestbook</button>
+                    </div>
+                    <button class="snip-btn" data-snip="guestbook" style="margin-top:14px;">⧉ copy markup</button>
+                </section>
+
+                <!-- 37. SOCIAL / CONTACT -->
+                <section class="kit-section" id="social">
+                    <div class="kit-head"><span class="kit-num">37</span>
+                        <h2>social / contact row</h2><span class="cmd-prompt">.social-row</span>
+                    </div>
+                    <div class="social-row">
+                        <a class="social-chip" href="#"><span class="s-icon">✉</span>email</a>
+                        <a class="social-chip" href="#"><span class="s-icon">⌥</span>github</a>
+                        <a class="social-chip" href="#"><span class="s-icon">◈</span>discord</a>
+                        <a class="social-chip" href="#"><span class="s-icon">▲</span>rss feed</a>
+                    </div>
+                    <button class="snip-btn" data-snip="social">⧉ copy markup</button>
+                </section>
+
+                <!-- 38. STATS STRIP -->
+                <section class="kit-section" id="stats">
+                    <div class="kit-head"><span class="kit-num">38</span>
+                        <h2>stats strip</h2><span class="cmd-prompt">.stats-strip</span>
+                    </div>
+                    <div class="stats-strip" style="margin-bottom:14px;">
+                        <div class="stat-cell">
+                            <div class="sc-val">14</div>
+                            <div class="sc-label">projects made</div>
+                        </div>
+                        <div class="stat-cell">
+                            <div class="sc-val">6</div>
+                            <div class="sc-label">actually finished</div>
+                        </div>
+                        <div class="stat-cell">
+                            <div class="sc-val">1am</div>
+                            <div class="sc-label">avg commit time</div>
+                        </div>
+                        <div class="stat-cell">
+                            <div class="sc-val">∞</div>
+                            <div class="sc-label">tabs open</div>
+                        </div>
+                    </div>
+                    <button class="snip-btn" data-snip="stats">⧉ copy markup</button>
+                </section>
+
+                <!-- 39. FOLLOW-ALONG CTA -->
+                <section class="kit-section" id="cta">
+                    <div class="kit-head"><span class="kit-num">39</span>
+                        <h2>follow-along cta (no newsletter, just rss)</h2><span class="cmd-prompt">.cta-box</span>
+                    </div>
+                    <div class="cta-box" style="margin-bottom:14px;">
+                        <div class="cta-icon">▲</div>
+                        <h3>nothing to sign up for</h3>
+                        <p>there's no newsletter and nothing for sale. if you want to know when i post something new,
+                            grab the rss feed or just check back whenever.</p>
+                        <a class="btn btn-ghost btn-sm" href="#">grab the rss feed</a>
+                    </div>
+                    <button class="snip-btn" data-snip="cta">⧉ copy markup</button>
+                </section>
+
+                <!-- 40. SITE FOOTER -->
+                <section class="kit-section" id="sitefooter">
+                    <div class="kit-head"><span class="kit-num">40</span>
+                        <h2>site footer</h2><span class="cmd-prompt">.site-footer</span>
+                    </div>
+                    <div class="site-footer">
+                        <div class="sf-grid">
+                            <div class="sf-col">
+                                <h4>about</h4>
+                                <p>a personal site for dumping side projects. nothing sold, nothing tracked beyond basic
+                                    analytics. built out of boredom, kept alive out of habit.</p>
+                            </div>
+                            <div class="sf-col">
+                                <h4>site</h4>
+                                <ul>
+                                    <li><a href="#">~/stuff</a></li>
+                                    <li><a href="#">~/projects</a></li>
+                                    <li><a href="#">guestbook</a></li>
+                                </ul>
+                            </div>
+                            <div class="sf-col">
+                                <h4>elsewhere</h4>
+                                <ul>
+                                    <li><a href="#">github</a></li>
+                                    <li><a href="#">rss</a></li>
+                                    <li><a href="#">email</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="sf-bottom">
+                            <span>steve0.dev — built for fun, not profit</span>
+                            <span id="buildStamp"></span>
+                        </div>
+                    </div>
+                    <button class="snip-btn" data-snip="sitefooter" style="margin-top:14px;">⧉ copy markup</button>
+                </section>
+
+                <div class="term-line" style="margin-top:6px;"><span class="p1">steve0</span><span
+                        style="color:var(--text-faint)">@</span><span class="p2">stuff</span><span
+                        style="color:var(--text-faint)">:</span><span class="path">~</span><span
+                        style="color:var(--text-faint)">$</span> <span class="block-cursor"></span></div>
+            </div>
+        </div>
+
+        <footer class="page-foot">
+            <span>10 landing-page sections (31–40) · part three of the kit</span>
+            <span id="buildStamp2"></span>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const typedEl = document.getElementById('typed');
+        const cmdText = "cat sections/landing/*.html";
+        let ci = 0;
+        (function typeChar() {
+            if (ci <= cmdText.length) { typedEl.textContent = cmdText.slice(0, ci); ci++; setTimeout(typeChar, 26 + Math.random() * 32); }
+        })();
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const current = document.body.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', next);
+            document.getElementById('themeToggle').textContent = next === 'dark' ? '◐' : '◑';
+        });
+
+        const toast = document.getElementById('toast');
+        let toastTimer;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+        }
+
+        const SNIPPETS = {
+            hero: `<div class="hero">
+  <div class="h-boot">
+    <div><span class="ok">[ok]</span> loaded ~/.bashrc</div>
+    <div><span class="ok">[ok]</span> welcome back, or hello for the first time.</div>
+  </div>
+  <h1>hey, i'm steve — <span class="accent">i build small things<br>because it's fun.</span></h1>
+  <p class="h-sub">no product here, no pitch. just a personal corner of the internet.</p>
+  <div class="h-actions">
+    <a href="#projects" class="btn btn-primary">browse ~/projects</a>
+    <a href="#guestbook" class="btn btn-ghost">sign the guestbook</a>
+  </div>
+  <div class="h-meta"><span>📍 somewhere with wifi</span><span>☕ fueled by coffee</span></div>
+</div>`,
+            about: `<div class="about-grid">
+  <div class="about-avatar">S0</div>
+  <div class="about-body">
+    <div class="a-name">steve0</div>
+    <div class="a-role">human · hobbyist dev</div>
+    <p>i mostly build stuff to solve tiny annoyances i have with my own life.</p>
+  </div>
+</div>`,
+            projects: `<div class="proj-grid">
+  <a class="proj-card" href="#">
+    <div class="pc-top"><span class="pc-name">pastebin</span><span class="badge badge-green">active</span></div>
+    <div class="pc-desc">a tiny paste tool so i stop sending myself files over discord.</div>
+    <div class="pc-tags"><span class="pc-tag">html</span><span class="pc-tag">no backend</span></div>
+  </a>
+</div>`,
+            stack: `<div class="stack-row">
+  <span class="stack-chip"><span class="dot"></span>html/css</span>
+  <span class="stack-chip learning"><span class="dot"></span>rust (learning)</span>
+  <span class="stack-chip retired"><span class="dot"></span>jquery (retired)</span>
+</div>`,
+            now: `<div class="now-panel">
+  <div class="now-col">
+    <h3>right now</h3>
+    <ul><li><span class="k">building</span> a tiny url shortener, badly</li></ul>
+  </div>
+  <div class="now-col">
+    <h3>daily driver</h3>
+    <ul><li><span class="k">editor</span> neovim, obviously</li></ul>
+  </div>
+</div>`,
+            guestbook: `<div class="guestbook">
+  <div class="gb-entry">
+    <span class="avatar">A</span>
+    <div>
+      <div class="gb-head"><span class="gb-user">alice</span><span class="gb-time">3 days ago</span></div>
+      <div class="gb-text">left a nice note here.</div>
+    </div>
+  </div>
+</div>
+<div class="gb-form">
+  <input type="text" placeholder="your name (or leave blank)">
+  <textarea placeholder="say something nice, or don't"></textarea>
+  <button class="btn btn-primary btn-sm">sign guestbook</button>
+</div>`,
+            social: `<div class="social-row">
+  <a class="social-chip" href="#"><span class="s-icon">✉</span>email</a>
+  <a class="social-chip" href="#"><span class="s-icon">⌥</span>github</a>
+  <a class="social-chip" href="#"><span class="s-icon">▲</span>rss feed</a>
+</div>`,
+            stats: `<div class="stats-strip">
+  <div class="stat-cell"><div class="sc-val">14</div><div class="sc-label">projects made</div></div>
+  <div class="stat-cell"><div class="sc-val">6</div><div class="sc-label">actually finished</div></div>
+</div>`,
+            cta: `<div class="cta-box">
+  <div class="cta-icon">▲</div>
+  <h3>nothing to sign up for</h3>
+  <p>there's no newsletter and nothing for sale. grab the rss feed if you want.</p>
+  <a class="btn btn-ghost btn-sm" href="#">grab the rss feed</a>
+</div>`,
+            sitefooter: `<div class="site-footer">
+  <div class="sf-grid">
+    <div class="sf-col"><h4>about</h4><p>a personal site for dumping side projects.</p></div>
+    <div class="sf-col"><h4>site</h4><ul><li><a href="#">~/stuff</a></li></ul></div>
+    <div class="sf-col"><h4>elsewhere</h4><ul><li><a href="#">github</a></li></ul></div>
+  </div>
+  <div class="sf-bottom"><span>steve0.dev — built for fun, not profit</span></div>
+</div>`
+        };
+
+        document.querySelectorAll('.snip-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const key = btn.dataset.snip;
+                const text = SNIPPETS[key] || '';
+                await navigator.clipboard.writeText(text);
+                showToast('markup copied — ' + key);
+            });
+        });
+
+        const stamp = 'rendered ' + new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+        document.getElementById('buildStamp').textContent = stamp;
+        document.getElementById('buildStamp2').textContent = stamp;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>~/ui-kit</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐧</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0d10;
+    --bg-alt: #08090b;
+    --panel: #111417;
+    --panel-hover: #161a1e;
+    --border: #262b31;
+    --border-soft: #1c2024;
+    --text: #d6dbe0;
+    --text-dim: #7d8790;
+    --text-faint: #4d555d;
+    --amber: #e0a458;
+    --amber-dim: #a97b3f;
+    --cyan: #56c2d6;
+    --cyan-dim: #3a8a99;
+    --green: #6bc17a;
+    --red: #e0665c;
+    --violet: #a68cd6;
+    --radius: 4px;
+    --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  [data-theme="light"]{
+    --bg: #eeece4;
+    --bg-alt: #e4e1d6;
+    --panel: #f8f6ef;
+    --panel-hover: #f1efe6;
+    --border: #d3cebb;
+    --border-soft: #ddd8c7;
+    --text: #24221d;
+    --text-dim: #635e50;
+    --text-faint: #9a927c;
+    --amber: #a86a24;
+    --amber-dim: #85541c;
+    --cyan: #1f7f8f;
+    --cyan-dim: #17606c;
+    --green: #3f7f4c;
+    --red: #a8402f;
+    --violet: #6d54a0;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    line-height: 1.5;
+    transition: background 0.3s ease, color 0.3s ease;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 18px 80px;
+  }
+
+  ::selection{ background: var(--amber); color: var(--bg-alt); }
+  a{ color: inherit; }
+  button, input, textarea, select{ font-family: inherit; }
+  code{ font-family: var(--mono); }
+
+  .wrap{ max-width: 920px; margin: 0 auto; }
+
+  /* ---------- topbar (shared) ---------- */
+  .topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    max-width: 920px; margin: 0 auto 14px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-faint);
+  }
+  .top-actions{ display:flex; gap:8px; }
+  .icon-btn{
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    width: 26px; height: 22px;
+    border-radius: 3px;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer;
+    font-size: 12px;
+    transition: all 0.15s ease;
+  }
+  .icon-btn:hover{ color: var(--text); border-color: var(--amber-dim); }
+  .icon-btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible{
+    outline: 1px solid var(--amber); outline-offset: 2px;
+  }
+
+  /* ---------- terminal window shell ---------- */
+  .terminal{
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -30px rgba(0,0,0,0.7);
+  }
+  .term-chrome{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 7px 10px 7px 12px;
+    border-bottom: 1px solid var(--border-soft);
+    background: var(--panel);
+  }
+  .term-chrome-left{ display:flex; align-items:center; gap:7px; }
+  .term-chrome-left .tux{ font-size: 12px; filter: grayscale(1) contrast(1.4); opacity: .85; }
+  .term-title{ font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
+  .term-winctl{ display:flex; gap:2px; }
+  .term-winctl span{
+    width: 22px; height: 18px;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 11px; color: var(--text-faint); border-radius: 2px;
+  }
+  .term-winctl span:hover{ background: var(--border-soft); color: var(--text); }
+  .term-winctl span.close:hover{ background: var(--red); color: var(--bg-alt); }
+  .term-body{ padding: 22px 22px 20px; font-family: var(--mono); font-size: 13.5px; }
+
+  .term-line{ color: var(--text-dim); margin-bottom: 2px; }
+  .term-line .p1{ color: var(--green); }
+  .term-line .p2{ color: var(--cyan); }
+  .term-line .path{ color: var(--amber); }
+  .term-line .cmd{ color: var(--text); }
+  .block-cursor{
+    display:inline-block; width: 8px; height: 15px; background: var(--text);
+    vertical-align: -2px; animation: blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .term-sub{
+    margin: 8px 0 30px; color: var(--text-faint); font-family: var(--sans);
+    font-size: 13px; line-height: 1.6; max-width: 62ch;
+  }
+
+  /* ---------- section headers (man-page style) ---------- */
+  .kit-section{ margin-bottom: 44px; }
+  .kit-section:last-child{ margin-bottom: 0; }
+  .kit-head{
+    display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+    padding-bottom: 8px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .kit-head .cmd-prompt{ color: var(--text-faint); font-size: 12.5px; }
+  .kit-head .cmd-prompt .p1{ color: var(--green); }
+  .kit-head .cmd-prompt .p2{ color: var(--cyan); }
+  .kit-head .cmd-prompt .path{ color: var(--amber); }
+  .kit-head h2{
+    font-size: 14px; font-weight: 600; color: var(--text); letter-spacing: 0.01em;
+  }
+  .kit-head .kit-num{ color: var(--text-faint); font-size: 11px; }
+  .kit-note{ color: var(--text-faint); font-size: 12px; font-family: var(--sans); margin: -10px 0 16px; max-width: 60ch; }
+
+  .demo-grid{ display:flex; flex-wrap:wrap; gap: 10px; align-items:flex-start; margin-bottom: 14px; }
+  .demo-grid.column{ flex-direction: column; align-items: stretch; }
+  .demo-grid.cols-2{ display:grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .demo-grid.cols-3{ display:grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+  @media (max-width: 640px){ .demo-grid.cols-2, .demo-grid.cols-3{ grid-template-columns: 1fr; } }
+
+  .snip-btn{
+    font-family: var(--mono); font-size: 10.5px; color: var(--text-faint);
+    background: transparent; border: 1px solid var(--border-soft); border-radius: 3px;
+    padding: 2px 7px; cursor:pointer; margin-bottom: 14px; display:inline-flex; gap:5px; align-items:center;
+  }
+  .snip-btn:hover{ color: var(--cyan); border-color: var(--cyan-dim); }
+
+  /* ================= BUTTONS ================= */
+  .btn{
+    font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+    border-radius: 3px; padding: 7px 14px; cursor: pointer; letter-spacing: 0.01em;
+    display:inline-flex; align-items:center; gap:6px; transition: all 0.15s ease;
+  }
+  .btn-primary{ background: var(--amber); color: var(--bg-alt); border: 1px solid var(--amber); }
+  .btn-primary:hover{ filter: brightness(1.12); }
+  .btn-secondary{ background: transparent; color: var(--cyan); border: 1px solid var(--cyan-dim); }
+  .btn-secondary:hover{ background: rgba(86,194,214,0.08); }
+  .btn-ghost{ background: transparent; color: var(--text-dim); border: 1px solid var(--border); }
+  .btn-ghost:hover{ color: var(--text); border-color: var(--text-faint); }
+  .btn-danger{ background: transparent; color: var(--red); border: 1px solid var(--red); opacity: 0.85; }
+  .btn-danger:hover{ background: var(--red); color: var(--bg-alt); opacity:1; }
+  .btn-link{ background:none; border:none; color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+  .btn-sm{ font-size: 11px; padding: 4px 10px; }
+  .btn-lg{ font-size: 14px; padding: 10px 20px; }
+  .btn:disabled{ opacity: 0.35; cursor: not-allowed; }
+  .btn-icon{
+    width: 30px; height: 30px; padding: 0; justify-content:center;
+    background: transparent; color: var(--text-dim); border: 1px solid var(--border); border-radius: 3px;
+  }
+  .btn-icon:hover{ color: var(--text); border-color: var(--amber-dim); }
+
+  /* ================= BADGES / FLAGS / TAGS ================= */
+  .flag{
+    font-family: var(--mono); font-size: 11.5px; padding: 2px 8px; border-radius: 3px;
+    border: 1px solid var(--border); color: var(--text-dim); cursor: pointer; background: transparent;
+    transition: all 0.15s ease; display:inline-flex; align-items:center; gap:5px;
+  }
+  .flag:hover{ border-color: var(--cyan-dim); color: var(--text); }
+  .flag.active{ background: rgba(86,194,214,0.1); border-color: var(--cyan); color: var(--cyan); }
+  .badge{
+    font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing:0.02em;
+    padding: 2px 7px; border-radius: 3px; border: 1px solid transparent; text-transform: lowercase;
+  }
+  .badge-green{ background: rgba(107,193,122,0.12); color: var(--green); border-color: rgba(107,193,122,0.3); }
+  .badge-amber{ background: rgba(224,164,88,0.12); color: var(--amber); border-color: rgba(224,164,88,0.3); }
+  .badge-red{ background: rgba(224,102,92,0.12); color: var(--red); border-color: rgba(224,102,92,0.3); }
+  .badge-cyan{ background: rgba(86,194,214,0.12); color: var(--cyan); border-color: rgba(86,194,214,0.3); }
+  .badge-dim{ background: var(--panel); color: var(--text-faint); border-color: var(--border); }
+  .dot-badge{ display:inline-flex; align-items:center; gap:6px; font-family: var(--mono); font-size: 11.5px; color: var(--text-dim); }
+  .dot-badge::before{ content:''; width:7px; height:7px; border-radius:50%; background: var(--green); box-shadow: 0 0 0 3px rgba(107,193,122,0.15); }
+  .dot-badge.off::before{ background: var(--text-faint); box-shadow: none; }
+  .dot-badge.busy::before{ background: var(--amber); box-shadow: 0 0 0 3px rgba(224,164,88,0.15); }
+  .dot-badge.err::before{ background: var(--red); box-shadow: 0 0 0 3px rgba(224,102,92,0.15); }
+
+  /* ================= FORM CONTROLS ================= */
+  .field{ display:flex; flex-direction:column; gap:5px; }
+  .field label{ font-size: 10.5px; color: var(--green); font-family: var(--mono); }
+  .field label::before{ content: "> "; color: var(--text-faint); }
+  .field-hint{ font-size: 10.5px; color: var(--text-faint); font-family: var(--sans); }
+  input[type="text"], input[type="email"], input[type="password"], textarea, select.form-select{
+    width: 100%; background: var(--panel); border: 1px solid var(--border); border-radius: 3px;
+    padding: 8px 10px; color: var(--text); font-size: 12.5px; font-family: var(--mono);
+  }
+  input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, textarea:focus, select.form-select:focus{
+    outline:none; border-color: var(--amber-dim);
+  }
+  input.invalid{ border-color: var(--red); }
+  .field-error{ font-size: 10.5px; color: var(--red); font-family: var(--mono); }
+  textarea{ resize: vertical; min-height: 60px; }
+  ::placeholder{ color: var(--text-faint); }
+
+  .inline-input{
+    background: transparent; border: none; border-bottom: 1px dashed var(--border);
+    color: var(--text); font-family: var(--mono); font-size: 13.5px; padding: 1px 2px;
+  }
+  .inline-input:focus{ outline:none; border-bottom-color: var(--amber); }
+
+  /* checkbox as [x] */
+  .chk{ display:flex; align-items:center; gap:8px; cursor:pointer; font-family: var(--mono); font-size: 12.5px; color: var(--text-dim); user-select:none; }
+  .chk input{ position:absolute; opacity:0; width:1px; height:1px; }
+  .chk .box{
+    width: 18px; height: 18px; border: 1px solid var(--border); border-radius: 3px;
+    display:flex; align-items:center; justify-content:center; color: var(--bg-alt); font-size: 12px; font-weight:700;
+    background: var(--panel); flex-shrink:0;
+  }
+  .chk input:checked + .box{ background: var(--amber); border-color: var(--amber); }
+  .chk input:checked + .box::after{ content: "×"; }
+  .chk input:focus-visible + .box{ outline: 1px solid var(--amber); outline-offset:2px; }
+
+  /* radio as ( ) */
+  .radio{ display:flex; align-items:center; gap:8px; cursor:pointer; font-family: var(--mono); font-size: 12.5px; color: var(--text-dim); user-select:none; }
+  .radio input{ position:absolute; opacity:0; width:1px; height:1px; }
+  .radio .circ{
+    width: 18px; height: 18px; border: 1px solid var(--border); border-radius: 50%;
+    display:flex; align-items:center; justify-content:center; background: var(--panel); flex-shrink:0;
+  }
+  .radio .circ::after{ content:''; width:8px; height:8px; border-radius:50%; background: var(--cyan); opacity:0; transform: scale(0.5); transition: all .12s ease; }
+  .radio input:checked + .circ::after{ opacity:1; transform: scale(1); }
+  .radio input:checked + .circ{ border-color: var(--cyan); }
+  .radio input:focus-visible + .circ{ outline: 1px solid var(--amber); outline-offset:2px; }
+
+  /* toggle switch as [ on/off ] */
+  .switch{ display:inline-flex; align-items:center; gap:9px; cursor:pointer; font-family: var(--mono); font-size: 12px; color: var(--text-dim); user-select:none; }
+  .switch input{ position:absolute; opacity:0; width:1px; height:1px; }
+  .switch .track{
+    width: 38px; height: 20px; border-radius: 10px; background: var(--panel); border: 1px solid var(--border);
+    position:relative; flex-shrink:0; transition: all .15s ease;
+  }
+  .switch .track::after{
+    content:''; position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%;
+    background: var(--text-faint); transition: all .15s ease;
+  }
+  .switch input:checked + .track{ background: rgba(107,193,122,0.15); border-color: var(--green); }
+  .switch input:checked + .track::after{ background: var(--green); left: 20px; }
+  .switch input:focus-visible + .track{ outline: 1px solid var(--amber); outline-offset:2px; }
+
+  /* range slider */
+  input[type="range"]{
+    -webkit-appearance:none; appearance:none; width:100%; height: 3px; background: var(--border); border-radius:2px; outline:none;
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:14px; height:14px; border-radius:50%; background: var(--amber);
+    border: 2px solid var(--bg-alt); cursor:pointer; box-shadow: 0 0 0 1px var(--amber-dim);
+  }
+
+  /* ================= ALERTS / TERMINAL OUTPUT LINES ================= */
+  .alert{
+    font-family: var(--mono); font-size: 12.5px; padding: 9px 12px; border-radius: 3px;
+    border: 1px solid var(--border-soft); background: var(--panel); display:flex; gap:9px; align-items:flex-start;
+    line-height: 1.55;
+  }
+  .alert .tag{ font-weight:700; flex-shrink:0; }
+  .alert-info .tag{ color: var(--cyan); }
+  .alert-info{ border-left: 2px solid var(--cyan); }
+  .alert-ok .tag{ color: var(--green); }
+  .alert-ok{ border-left: 2px solid var(--green); }
+  .alert-warn .tag{ color: var(--amber); }
+  .alert-warn{ border-left: 2px solid var(--amber); }
+  .alert-err .tag{ color: var(--red); }
+  .alert-err{ border-left: 2px solid var(--red); }
+  .alert .body{ color: var(--text-dim); }
+  .alert .body b{ color: var(--text); font-weight:600; }
+
+  /* ================= PROGRESS / LOADING ================= */
+  .bar-track{ background: var(--panel); border: 1px solid var(--border); border-radius: 3px; height: 8px; overflow:hidden; }
+  .bar-fill{ height:100%; background: var(--amber); border-radius: 3px 0 0 3px; transition: width .3s ease; }
+  .bar-fill.green{ background: var(--green); }
+  .bar-fill.red{ background: var(--red); }
+  .bar-fill.cyan{ background: var(--cyan); }
+  .bar-label{ display:flex; justify-content:space-between; font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); margin-bottom: 4px; }
+
+  .ascii-bar{ font-family: var(--mono); font-size: 13px; color: var(--text-dim); white-space:pre; }
+  .ascii-bar .fill{ color: var(--amber); }
+
+  .spinner{
+    display:inline-block; font-family: var(--mono); font-size: 13px; color: var(--cyan);
+  }
+  .spinner::before{ content: '⠋'; animation: spin-frames 0.8s steps(10) infinite; display:inline-block; }
+  @keyframes spin-frames{
+    0%{content:'⠋'} 10%{content:'⠙'} 20%{content:'⠹'} 30%{content:'⠸'} 40%{content:'⠼'}
+    50%{content:'⠴'} 60%{content:'⠦'} 70%{content:'⠧'} 80%{content:'⠇'} 90%{content:'⠏'}
+  }
+  .dots-loading::after{ content:''; animation: dots 1.4s steps(4,end) infinite; }
+  @keyframes dots{ 0%{content:''} 25%{content:'.'} 50%{content:'..'} 75%{content:'...'} 100%{content:''} }
+
+  /* ================= CARDS (ls-item style) ================= */
+  .ls-card{
+    display:block; padding: 10px 12px; border-radius: 3px; border: 1px solid var(--border-soft);
+    background: var(--panel); text-decoration:none; transition: background .15s ease;
+  }
+  .ls-card:hover{ background: var(--panel-hover); border-color: var(--border); }
+  .ls-card .ls-row{ display:flex; align-items:baseline; gap: 8px; font-size:13px; }
+  .ls-card .ls-name{ color: var(--cyan); font-weight:600; }
+  .ls-card .ls-comment{ color: var(--text-faint); font-size:12px; font-family: var(--mono); margin-top:4px; }
+  .ls-card .ls-comment .hash{ color: var(--green); }
+
+  .stat-card{
+    padding: 14px 16px; border: 1px solid var(--border-soft); border-radius: 3px; background: var(--panel);
+  }
+  .stat-card .stat-label{ font-family: var(--mono); font-size: 10.5px; color: var(--text-faint); text-transform:lowercase; margin-bottom: 6px; }
+  .stat-card .stat-label::before{ content:"# "; color: var(--green); }
+  .stat-card .stat-value{ font-family: var(--mono); font-size: 24px; font-weight:700; color: var(--text); }
+  .stat-card .stat-delta{ font-family: var(--mono); font-size: 11px; margin-top: 4px; }
+  .stat-card .stat-delta.up{ color: var(--green); }
+  .stat-card .stat-delta.down{ color: var(--red); }
+
+  .panel-box{ border: 1px dashed var(--border); border-radius: 3px; padding: 14px 16px; }
+
+  /* ================= TABLE ================= */
+  .kit-table{ width:100%; border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; }
+  .kit-table th{
+    text-align:left; color: var(--text-faint); font-weight:600; font-size: 10.5px; text-transform: lowercase;
+    padding: 6px 10px; border-bottom: 1px solid var(--border); letter-spacing: 0.02em;
+  }
+  .kit-table td{ padding: 8px 10px; border-bottom: 1px solid var(--border-soft); color: var(--text-dim); }
+  .kit-table tr:hover td{ background: var(--panel-hover); color: var(--text); }
+  .kit-table td.mono-strong{ color: var(--cyan); }
+
+  /* ================= TABS ================= */
+  .tabs{ display:flex; gap:2px; border-bottom: 1px solid var(--border-soft); margin-bottom: 14px; }
+  .tab-btn{
+    font-family: var(--mono); font-size: 12px; color: var(--text-faint); background:none; border:none;
+    padding: 7px 12px; cursor:pointer; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .tab-btn:hover{ color: var(--text-dim); }
+  .tab-btn.active{ color: var(--amber); border-bottom-color: var(--amber); }
+  .tab-panel{ display:none; font-family: var(--mono); font-size: 12.5px; color: var(--text-dim); line-height:1.7; }
+  .tab-panel.active{ display:block; }
+
+  /* ================= ACCORDION (man page) ================= */
+  .accordion-item{ border-bottom: 1px solid var(--border-soft); }
+  .accordion-item:first-child{ border-top: 1px solid var(--border-soft); }
+  .accordion-head{
+    width:100%; text-align:left; background:none; border:none; padding: 11px 4px; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center; font-family: var(--mono); font-size: 12.5px; color: var(--text);
+  }
+  .accordion-head .chevron{ color: var(--text-faint); transition: transform .15s ease; font-size: 11px; }
+  .accordion-item.open .chevron{ transform: rotate(90deg); color: var(--amber); }
+  .accordion-body{ display:none; padding: 0 4px 14px; font-family: var(--sans); font-size: 12.5px; color: var(--text-dim); line-height: 1.6; }
+  .accordion-item.open .accordion-body{ display:block; }
+
+  /* ================= NAV BAR ================= */
+  .kit-nav{
+    display:flex; align-items:center; justify-content:space-between; padding: 10px 14px;
+    background: var(--panel); border: 1px solid var(--border-soft); border-radius: 3px; font-family: var(--mono); font-size: 12.5px;
+  }
+  .kit-nav .brand{ color: var(--amber); font-weight:700; display:flex; align-items:center; gap:6px; }
+  .kit-nav .links{ display:flex; gap:18px; }
+  .kit-nav .links a{ color: var(--text-dim); text-decoration:none; }
+  .kit-nav .links a:hover{ color: var(--text); }
+  .kit-nav .links a.active{ color: var(--cyan); }
+
+  /* ================= BREADCRUMBS ================= */
+  .crumbs{ font-family: var(--mono); font-size: 12px; color: var(--text-faint); display:flex; gap:6px; flex-wrap:wrap; }
+  .crumbs a{ color: var(--cyan); text-decoration:none; }
+  .crumbs a:hover{ text-decoration:underline; }
+  .crumbs .sep{ color: var(--text-faint); }
+
+  /* ================= PAGINATION ================= */
+  .pager{ display:flex; gap:4px; align-items:center; font-family: var(--mono); font-size: 12px; }
+  .pager button{
+    background: transparent; border: 1px solid var(--border); color: var(--text-dim); border-radius: 3px;
+    width: 26px; height:26px; cursor:pointer;
+  }
+  .pager button:hover{ border-color: var(--amber-dim); color: var(--text); }
+  .pager button.active{ background: var(--amber); color: var(--bg-alt); border-color: var(--amber); font-weight:700; }
+  .pager button:disabled{ opacity: 0.3; cursor: not-allowed; }
+
+  /* ================= TOOLTIP ================= */
+  .tooltip-wrap{ position: relative; display:inline-flex; }
+  .tooltip-bubble{
+    position:absolute; bottom: 130%; left:50%; transform: translateX(-50%);
+    background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    font-family: var(--mono); font-size: 11px; padding: 5px 8px; border-radius: 3px; white-space:nowrap;
+    opacity:0; pointer-events:none; transition: opacity .15s ease; box-shadow: 0 8px 20px -6px rgba(0,0,0,0.5);
+  }
+  .tooltip-bubble::after{
+    content:''; position:absolute; top:100%; left:50%; transform: translateX(-50%);
+    border: 5px solid transparent; border-top-color: var(--border);
+  }
+  .tooltip-wrap:hover .tooltip-bubble, .tooltip-wrap:focus-within .tooltip-bubble{ opacity:1; }
+
+  /* ================= MODAL ================= */
+  .modal-overlay{
+    position: fixed; inset:0; background: rgba(0,0,0,0.6); display:none; align-items:center; justify-content:center;
+    padding: 20px; z-index: 100;
+  }
+  .modal-overlay.open{ display:flex; }
+  .modal-box{
+    background: var(--bg-alt); border: 1px solid var(--border); border-radius: 3px; max-width: 420px; width:100%;
+    box-shadow: 0 24px 60px -20px rgba(0,0,0,0.8);
+  }
+  .modal-box .term-chrome{ padding: 7px 10px; }
+  .modal-box .modal-body{ padding: 18px 20px; font-family: var(--mono); font-size: 12.5px; color: var(--text-dim); line-height:1.7; }
+  .modal-box .modal-actions{ padding: 0 20px 18px; display:flex; gap:8px; justify-content:flex-end; }
+
+  /* ================= CODE BLOCK ================= */
+  .code-block{
+    background: var(--panel); border: 1px solid var(--border-soft); border-radius: 3px; overflow:hidden;
+  }
+  .code-block .cb-head{
+    display:flex; justify-content:space-between; align-items:center; padding: 6px 10px;
+    border-bottom: 1px solid var(--border-soft); font-family: var(--mono); font-size: 10.5px; color: var(--text-faint);
+  }
+  .code-block pre{ padding: 12px 14px; overflow-x:auto; font-family: var(--mono); font-size: 12px; color: var(--cyan); line-height: 1.6; }
+  .code-block .cb-copy{ background:none; border:none; color: var(--text-faint); cursor:pointer; font-size: 11px; }
+  .code-block .cb-copy:hover{ color: var(--text); }
+
+  /* ================= EMPTY STATE ================= */
+  .empty-state{ font-family: var(--mono); font-size: 13px; color: var(--text-faint); padding: 20px 10px; text-align:center; border: 1px dashed var(--border-soft); border-radius: 3px; }
+  .empty-state .err{ color: var(--red); }
+  .empty-state .hint{ display:block; margin-top:6px; font-size: 11px; }
+
+  /* ================= AVATAR / USER CHIP ================= */
+  .avatar{
+    width: 30px; height: 30px; border-radius: 50%; background: var(--panel); border: 1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; font-family: var(--mono); font-size: 11px; color: var(--cyan); font-weight:700;
+    flex-shrink:0;
+  }
+  .user-chip{ display:inline-flex; align-items:center; gap:8px; font-family: var(--mono); font-size: 12.5px; color: var(--text); }
+  .user-chip .meta{ display:flex; flex-direction:column; line-height:1.3; }
+  .user-chip .meta .u{ color: var(--text); }
+  .user-chip .meta .h{ color: var(--text-faint); font-size: 10.5px; }
+
+  /* ================= KBD ================= */
+  kbd{
+    font-family: var(--mono); font-size: 10.5px; color: var(--text-dim); background: var(--panel);
+    border: 1px solid var(--border); border-bottom-width:2px; border-radius: 3px; padding: 1px 5px;
+  }
+
+  /* ---------- toast (shared) ---------- */
+  .toast{
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--panel); border: 1px solid var(--cyan); color: var(--cyan); font-family: var(--mono);
+    font-size: 12px; padding: 8px 14px; border-radius: 3px; opacity: 0; pointer-events: none;
+    transition: all 0.25s ease; box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5); z-index: 200;
+  }
+  .toast.show{ opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer{
+    max-width: 920px; margin: 30px auto 0; display:flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    font-family: var(--mono); font-size: 10.5px; color: var(--text-faint);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+  /* 1. bracket button — [ like this ] */
+.btn-bracket{
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 4px 2px;
+}
+.btn-bracket::before{ content: "[ "; color: var(--text-faint); }
+.btn-bracket::after{ content: " ]"; color: var(--text-faint); }
+.btn-bracket:hover{ color: var(--amber); }
+.btn-bracket:hover::before, .btn-bracket:hover::after{ color: var(--amber-dim); }
+
+/* 2. caret button — < like this > */
+.btn-caret{
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: none;
+  border: none;
+  color: var(--cyan);
+  cursor: pointer;
+  padding: 4px 2px;
+}
+.btn-caret::before{ content: "< "; color: var(--text-faint); }
+.btn-caret::after{ content: " >"; color: var(--text-faint); }
+.btn-caret:hover{ color: var(--text); }
+
+/* 3. box-drawn button — full unicode border, like a real terminal prompt */
+.btn-box{
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 0; /* keep corners square, more "ASCII" */
+  padding: 6px 14px;
+  cursor: pointer;
+  position: relative;
+}
+.btn-box:hover{ color: var(--amber); border-color: var(--amber-dim); }
+.btn-box:active{ transform: translate(1px, 1px); }
+
+/* 4. keycap button — looks like a pressed key, e.g. [ ENTER ] */
+.btn-key{
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-bottom-width: 3px;
+  border-radius: 3px;
+  padding: 5px 10px;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+}
+.btn-key:hover{ border-color: var(--amber-dim); color: var(--amber); }
+.btn-key:active{ border-bottom-width: 1px; transform: translateY(2px); }
+
+/* 5. dashed toggle button — ┄ style, good for secondary actions */
+.btn-dashed{
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-faint);
+  background: none;
+  border: 1px dashed var(--border);
+  border-radius: 3px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+.btn-dashed:hover{ color: var(--cyan); border-color: var(--cyan-dim); }
+</style>
+</head>
+<body data-theme="dark">
+
+  <div class="topbar">
+    <span>steve0.dev / ui-kit</span>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle light/dark theme">◐</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="terminal">
+      <div class="term-chrome">
+        <div class="term-chrome-left">
+          <span class="tux">🐧</span>
+          <span class="term-title">steve0@stuff: ~/ui-kit — bash</span>
+        </div>
+        <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+      </div>
+
+      <div class="term-body">
+        <div class="term-line"><span class="p1">steve0</span><span style="color:var(--text-faint)">@</span><span class="p2">stuff</span><span style="color:var(--text-faint)">:</span><span class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="cmd" id="typed"></span><span class="block-cursor"></span></div>
+        <p class="term-sub">a component kit built off the ~/stuff page's look. same tokens, same terminal chrome — copy any block's markup with the ⧉ button and drop it into another page.</p>
+
+        <!-- ============ 1. BUTTONS ============ -->
+        <section class="kit-section" id="buttons">
+          <div class="kit-head"><span class="kit-num">01</span><h2>buttons</h2><span class="cmd-prompt">.btn / .btn-*</span></div>
+          <div class="demo-grid">
+            <button class="btn btn-primary">write entry</button>
+            <button class="btn btn-secondary">view source</button>
+            <button class="btn btn-ghost">^C cancel</button>
+            <button class="btn btn-danger">rm -rf</button>
+            <button class="btn btn-link">read more →</button>
+            <button class="btn btn-primary" disabled>disabled</button>
+          </div>
+          <div class="demo-grid">
+            <button class="btn btn-primary btn-sm">small</button>
+            <button class="btn btn-primary">default</button>
+            <button class="btn btn-primary btn-lg">large</button>
+            <button class="btn-icon" title="settings">⚙</button>
+            <button class="btn-icon" title="copy">⧉</button>
+            <button class="btn-icon" title="export">⇩</button>
+          </div>
+          <button class="snip-btn" data-snip="btn">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 2. BADGES / TAGS / STATUS ============ -->
+        <section class="kit-section" id="badges">
+          <div class="kit-head"><span class="kit-num">02</span><h2>badges, flags &amp; status</h2><span class="cmd-prompt">.badge / .flag / .dot-badge</span></div>
+          <div class="demo-grid">
+            <span class="badge badge-green">stable</span>
+            <span class="badge badge-amber">beta</span>
+            <span class="badge badge-red">deprecated</span>
+            <span class="badge badge-cyan">new</span>
+            <span class="badge badge-dim">archived</span>
+          </div>
+          <div class="demo-grid">
+            <button class="flag active">--tag=tools</button>
+            <button class="flag">--tag=games</button>
+            <button class="flag">--tag=misc</button>
+          </div>
+          <div class="demo-grid">
+            <span class="dot-badge">online</span>
+            <span class="dot-badge busy">deploying</span>
+            <span class="dot-badge err">down</span>
+            <span class="dot-badge off">offline</span>
+          </div>
+          <button class="snip-btn" data-snip="badges">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 3. FORM CONTROLS ============ -->
+        <section class="kit-section" id="forms">
+          <div class="kit-head"><span class="kit-num">03</span><h2>form controls</h2><span class="cmd-prompt">.field / input / select / textarea</span></div>
+          <div class="demo-grid cols-2">
+            <div class="field">
+              <label for="ex-text">name</label>
+              <input type="text" id="ex-text" placeholder="Pastebin">
+            </div>
+            <div class="field">
+              <label for="ex-sel">type</label>
+              <select id="ex-sel" class="form-select">
+                <option>app (-)</option>
+                <option>site (d)</option>
+                <option>link (l)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ex-bad">url (invalid)</label>
+              <input type="text" id="ex-bad" class="invalid" value="not-a-url">
+              <span class="field-error">error: expected scheme, got string</span>
+            </div>
+            <div class="field">
+              <label for="ex-hint">description</label>
+              <input type="text" id="ex-hint" placeholder="what it does">
+              <span class="field-hint">shows under ls as a `#` comment</span>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:14px;">
+            <label for="ex-area">notes</label>
+            <textarea id="ex-area" placeholder="anything else worth remembering"></textarea>
+          </div>
+          <div class="demo-grid" style="margin-bottom:14px;">
+            <label class="chk"><input type="checkbox" checked><span class="box"></span> keep execute bit</label>
+            <label class="radio"><input type="radio" name="ex-r" checked><span class="circ"></span> guest</label>
+            <label class="radio"><input type="radio" name="ex-r"><span class="circ"></span> admin</label>
+            <label class="switch"><input type="checkbox" checked><span class="track"></span> autosave</label>
+          </div>
+          <div class="field" style="max-width:260px;">
+            <label for="ex-range">volume</label>
+            <input type="range" id="ex-range" min="0" max="100" value="60">
+          </div>
+          <button class="snip-btn" data-snip="forms">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 4. ALERTS ============ -->
+        <section class="kit-section" id="alerts">
+          <div class="kit-head"><span class="kit-num">04</span><h2>alerts &amp; terminal output</h2><span class="cmd-prompt">.alert-*</span></div>
+          <div class="demo-grid column">
+            <div class="alert alert-info"><span class="tag">[info]</span><span class="body">deploy started — <b>build #204</b> queued on main.</span></div>
+            <div class="alert alert-ok"><span class="tag">[ok]</span><span class="body">entry written to <b>new-entry.txt</b>, 12 lines.</span></div>
+            <div class="alert alert-warn"><span class="tag">[warn]</span><span class="body">execute bit dropped — item is <b>archived</b>.</span></div>
+            <div class="alert alert-err"><span class="tag">[err]</span><span class="body">permission denied: guest has no write bit.</span></div>
+          </div>
+          <button class="snip-btn" data-snip="alerts">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 5. PROGRESS / LOADING ============ -->
+        <section class="kit-section" id="progress">
+          <div class="kit-head"><span class="kit-num">05</span><h2>progress &amp; loading</h2><span class="cmd-prompt">.bar-track / .spinner / .ascii-bar</span></div>
+          <div class="demo-grid column" style="max-width:420px;">
+            <div>
+              <div class="bar-label"><span>uploading assets</span><span>72%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+            </div>
+            <div>
+              <div class="bar-label"><span>tests passing</span><span>100%</span></div>
+              <div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div>
+            </div>
+            <div>
+              <div class="bar-label"><span>disk usage</span><span>91%</span></div>
+              <div class="bar-track"><div class="bar-fill red" style="width:91%"></div></div>
+            </div>
+            <div class="ascii-bar">[<span class="fill">########------------</span>] 40%</div>
+            <div><span class="spinner"></span> <span style="font-family:var(--mono);font-size:12.5px;color:var(--text-dim)">building<span class="dots-loading"></span></span></div>
+          </div>
+          <button class="snip-btn" data-snip="progress">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 6. CARDS ============ -->
+        <section class="kit-section" id="cards">
+          <div class="kit-head"><span class="kit-num">06</span><h2>cards</h2><span class="cmd-prompt">.ls-card / .stat-card / .panel-box</span></div>
+          <div class="demo-grid column" style="margin-bottom:14px;">
+            <a class="ls-card" href="#">
+              <div class="ls-row"><span style="color:var(--text-faint)">-rwx</span><span class="ls-name">Pastebin</span><span style="color:var(--text-faint)">-&gt;</span><span style="color:var(--cyan)">paste.steve0.dev</span></div>
+              <div class="ls-comment"><span class="hash">#</span> pasting stuff between devices</div>
+            </a>
+          </div>
+          <div class="demo-grid cols-3">
+            <div class="stat-card">
+              <div class="stat-label">uptime</div>
+              <div class="stat-value">99.98%</div>
+              <div class="stat-delta up">▲ 0.04% vs last wk</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">visitors</div>
+              <div class="stat-value">1,204</div>
+              <div class="stat-delta down">▼ 3% vs last wk</div>
+            </div>
+            <div class="panel-box" style="font-family:var(--mono); font-size:12px; color:var(--text-dim);">
+              a dashed panel-box for grouping loose content, forms, or a heredoc-style block.
+            </div>
+          </div>
+          <button class="snip-btn" data-snip="cards">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 7. TABLE ============ -->
+        <section class="kit-section" id="table">
+          <div class="kit-head"><span class="kit-num">07</span><h2>table</h2><span class="cmd-prompt">.kit-table</span></div>
+          <table class="kit-table" style="margin-bottom:14px;">
+            <thead><tr><th>name</th><th>tag</th><th>status</th><th>size</th></tr></thead>
+            <tbody>
+              <tr><td class="mono-strong">pastebin</td><td>tools</td><td><span class="badge badge-green">stable</span></td><td>1.2kb</td></tr>
+              <tr><td class="mono-strong">clock-app</td><td>toys</td><td><span class="badge badge-amber">beta</span></td><td>640b</td></tr>
+              <tr><td class="mono-strong">old-blog</td><td>writing</td><td><span class="badge badge-dim">archived</span></td><td>4.8kb</td></tr>
+            </tbody>
+          </table>
+          <button class="snip-btn" data-snip="table">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 8. TABS ============ -->
+        <section class="kit-section" id="tabs">
+          <div class="kit-head"><span class="kit-num">08</span><h2>tabs</h2><span class="cmd-prompt">.tabs / .tab-panel</span></div>
+          <div class="tabs" id="demoTabs">
+            <button class="tab-btn active" data-tab="t1">readme.md</button>
+            <button class="tab-btn" data-tab="t2">changelog.md</button>
+            <button class="tab-btn" data-tab="t3">license.txt</button>
+          </div>
+          <div class="tab-panel active" id="t1">this project has no tests, no ci, and one contributor. it works on my machine, which is the only machine that matters.</div>
+          <div class="tab-panel" id="t2">v1.2 — added dark mode nobody asked for.<br>v1.1 — fixed the bug that only i could reproduce.<br>v1.0 — it exists.</div>
+          <div class="tab-panel" id="t3">do whatever you want with this, i genuinely do not care.</div>
+          <button class="snip-btn" data-snip="tabs" style="margin-top:14px;">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 9. ACCORDION ============ -->
+        <section class="kit-section" id="accordion">
+          <div class="kit-head"><span class="kit-num">09</span><h2>accordion</h2><span class="cmd-prompt">.accordion-item</span></div>
+          <div id="demoAccordion" style="margin-bottom:14px;">
+            <div class="accordion-item open">
+              <button class="accordion-head"><span>man 1 pastebin — what is this?</span><span class="chevron">▸</span></button>
+              <div class="accordion-body">a single page app for pasting text between your own devices without opening discord. no accounts, no history saved server-side.</div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-head"><span>is my data private?</span><span class="chevron">▸</span></button>
+              <div class="accordion-body">as private as a public url with a random slug can be. don't paste anything you'd mind a search engine indexing.</div>
+            </div>
+            <div class="accordion-item">
+              <button class="accordion-head"><span>can i self-host this?</span><span class="chevron">▸</span></button>
+              <div class="accordion-body">yeah, it's like 40 lines. take it.</div>
+            </div>
+          </div>
+          <button class="snip-btn" data-snip="accordion">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 10. NAV / BREADCRUMBS / PAGINATION ============ -->
+        <section class="kit-section" id="nav">
+          <div class="kit-head"><span class="kit-num">10</span><h2>nav, breadcrumbs &amp; pagination</h2><span class="cmd-prompt">.kit-nav / .crumbs / .pager</span></div>
+          <div class="demo-grid column" style="gap:16px;">
+            <nav class="kit-nav">
+              <span class="brand">🐧 steve0.dev</span>
+              <div class="links">
+                <a href="#" class="active">~/stuff</a>
+                <a href="#">~/ui-kit</a>
+                <a href="#">~/blog</a>
+                <a href="#">~/about</a>
+              </div>
+            </nav>
+            <div class="crumbs"><a href="#">~</a><span class="sep">/</span><a href="#">made</a><span class="sep">/</span><span style="color:var(--text)">pastebin</span></div>
+            <div class="pager">
+              <button title="prev">‹</button>
+              <button class="active">1</button>
+              <button>2</button>
+              <button>3</button>
+              <button title="next">›</button>
+            </div>
+          </div>
+          <button class="snip-btn" data-snip="nav" style="margin-top:14px;">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 11. TOOLTIP / KBD / AVATAR ============ -->
+        <section class="kit-section" id="misc-inline">
+          <div class="kit-head"><span class="kit-num">11</span><h2>tooltip, kbd &amp; avatar</h2><span class="cmd-prompt">.tooltip-wrap / kbd / .avatar</span></div>
+          <div class="demo-grid" style="align-items:center;">
+            <span class="tooltip-wrap" tabindex="0">
+              <button class="btn-icon">?</button>
+              <span class="tooltip-bubble">hover for details</span>
+            </span>
+            <span style="font-family:var(--mono); font-size:12.5px; color:var(--text-dim);">press <kbd>/</kbd> to filter, <kbd>n</kbd> for new, <kbd>esc</kbd> to clear</span>
+          </div>
+          <div class="demo-grid" style="align-items:center; margin-top:10px;">
+            <div class="user-chip">
+              <span class="avatar">S0</span>
+              <span class="meta"><span class="u">steve0</span><span class="h">staff · admin</span></span>
+            </div>
+          </div>
+          <button class="snip-btn" data-snip="misc-inline" style="margin-top:14px;">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 12. MODAL ============ -->
+        <section class="kit-section" id="modal">
+          <div class="kit-head"><span class="kit-num">12</span><h2>modal / dialog</h2><span class="cmd-prompt">.modal-overlay</span></div>
+          <div class="demo-grid">
+            <button class="btn btn-danger btn-sm" id="openModalBtn">rm entry.txt</button>
+          </div>
+          <div class="modal-overlay" id="demoModal">
+            <div class="modal-box">
+              <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">confirm</span></div>
+                <div class="term-winctl"><span class="close" id="closeModalX">×</span></div>
+              </div>
+              <div class="modal-body">
+                <span style="color:var(--red)">rm:</span> remove <b style="color:var(--text)">'old-blog.txt'</b>? this cannot be undone.
+              </div>
+              <div class="modal-actions">
+                <button class="btn btn-ghost btn-sm" id="closeModalBtn">n — cancel</button>
+                <button class="btn btn-danger btn-sm" id="confirmModalBtn">y — delete</button>
+              </div>
+            </div>
+          </div>
+          <button class="snip-btn" data-snip="modal">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 13. CODE BLOCK ============ -->
+        <section class="kit-section" id="codeblock">
+          <div class="kit-head"><span class="kit-num">13</span><h2>code block</h2><span class="cmd-prompt">.code-block</span></div>
+          <div class="code-block" style="margin-bottom:14px;">
+            <div class="cb-head"><span>install.sh</span><button class="cb-copy" data-copy="curl -sL steve0.dev/get | sh">⧉ copy</button></div>
+            <pre>curl -sL steve0.dev/get | sh</pre>
+          </div>
+          <button class="snip-btn" data-snip="codeblock">⧉ copy markup</button>
+        </section>
+
+        <!-- ============ 14. EMPTY STATE ============ -->
+        <section class="kit-section" id="empty">
+          <div class="kit-head"><span class="kit-num">14</span><h2>empty state</h2><span class="cmd-prompt">.empty-state</span></div>
+          <div class="empty-state" style="margin-bottom:14px;">
+            <span class="err">ls:</span> cannot access <span style="color:var(--text)">'archived/'</span>: No such entry
+            <span class="hint">nothing here yet — try clearing filters or add a new one.</span>
+          </div>
+          <button class="snip-btn" data-snip="empty">⧉ copy markup</button>
+        </section>
+
+        <div class="term-line" style="margin-top:6px;"><span class="p1">steve0</span><span style="color:var(--text-faint)">@</span><span class="p2">stuff</span><span style="color:var(--text-faint)">:</span><span class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="block-cursor"></span></div>
+      
+                <button class="btn-bracket">write entry</button>
+                <button class="btn-caret">back</button>
+                <button class="btn-box">confirm</button>
+                <button class="btn-key">ENTER</button>
+                <button class="btn-dashed">rm --dry-run</button>
+      
+      </div>
+    </div>
+
+    <footer>
+      <span>14 components · same --theme as ~/stuff</span>
+      <span id="buildStamp"></span>
+    </footer>
+  </div>
+
+
+  
+<div class="toast" id="toast"></div>
+
+<script>
+  // ---- typing effect ----
+  const typedEl = document.getElementById('typed');
+  const cmdText = "cat components/*.html";
+  let ci = 0;
+  (function typeChar(){
+    if(ci <= cmdText.length){ typedEl.textContent = cmdText.slice(0, ci); ci++; setTimeout(typeChar, 26 + Math.random()*32); }
+  })();
+
+  // ---- theme toggle ----
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const current = document.body.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.body.setAttribute('data-theme', next);
+    document.getElementById('themeToggle').textContent = next === 'dark' ? '◐' : '◑';
+  });
+
+  // ---- toast ----
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  // ---- tabs ----
+  document.getElementById('demoTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if(!btn) return;
+    document.querySelectorAll('#demoTabs .tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+
+  // ---- accordion ----
+  document.getElementById('demoAccordion').addEventListener('click', e => {
+    const head = e.target.closest('.accordion-head');
+    if(!head) return;
+    head.parentElement.classList.toggle('open');
+  });
+
+  // ---- modal ----
+  const demoModal = document.getElementById('demoModal');
+  document.getElementById('openModalBtn').addEventListener('click', () => demoModal.classList.add('open'));
+  document.getElementById('closeModalBtn').addEventListener('click', () => demoModal.classList.remove('open'));
+  document.getElementById('closeModalX').addEventListener('click', () => demoModal.classList.remove('open'));
+  document.getElementById('confirmModalBtn').addEventListener('click', () => { demoModal.classList.remove('open'); showToast("rm: removed 'old-blog.txt'"); });
+  demoModal.addEventListener('click', e => { if(e.target === demoModal) demoModal.classList.remove('open'); });
+
+  // ---- code block copy ----
+  document.querySelectorAll('.cb-copy').forEach(btn => {
+    btn.addEventListener('click', async () => { await navigator.clipboard.writeText(btn.dataset.copy); showToast('copied to clipboard'); });
+  });
+
+  // ---- snippet copy for each section ----
+  const SNIPPETS = {
+    btn: `<button class="btn btn-primary">write entry</button>
+<button class="btn btn-secondary">view source</button>
+<button class="btn btn-ghost">^C cancel</button>
+<button class="btn btn-danger">rm -rf</button>
+<button class="btn btn-link">read more →</button>
+<button class="btn-icon" title="settings">⚙</button>`,
+    badges: `<span class="badge badge-green">stable</span>
+<span class="badge badge-amber">beta</span>
+<span class="badge badge-red">deprecated</span>
+<span class="badge badge-cyan">new</span>
+<span class="badge badge-dim">archived</span>
+
+<button class="flag active">--tag=tools</button>
+<button class="flag">--tag=games</button>
+
+<span class="dot-badge">online</span>
+<span class="dot-badge busy">deploying</span>
+<span class="dot-badge err">down</span>
+<span class="dot-badge off">offline</span>`,
+    forms: `<div class="field">
+  <label for="name">name</label>
+  <input type="text" id="name" placeholder="Pastebin">
+</div>
+
+<select class="form-select">
+  <option>app (-)</option>
+</select>
+
+<div class="field">
+  <input type="text" class="invalid" value="not-a-url">
+  <span class="field-error">error: expected scheme, got string</span>
+</div>
+
+<label class="chk"><input type="checkbox" checked><span class="box"></span> keep execute bit</label>
+<label class="radio"><input type="radio" name="r" checked><span class="circ"></span> guest</label>
+<label class="switch"><input type="checkbox" checked><span class="track"></span> autosave</label>
+<input type="range" min="0" max="100" value="60">`,
+    alerts: `<div class="alert alert-info"><span class="tag">[info]</span><span class="body">deploy started.</span></div>
+<div class="alert alert-ok"><span class="tag">[ok]</span><span class="body">entry written.</span></div>
+<div class="alert alert-warn"><span class="tag">[warn]</span><span class="body">execute bit dropped.</span></div>
+<div class="alert alert-err"><span class="tag">[err]</span><span class="body">permission denied.</span></div>`,
+    progress: `<div class="bar-label"><span>uploading</span><span>72%</span></div>
+<div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+
+<div class="ascii-bar">[<span class="fill">########------------</span>] 40%</div>
+
+<span class="spinner"></span> building<span class="dots-loading"></span>`,
+    cards: `<a class="ls-card" href="#">
+  <div class="ls-row"><span style="color:var(--text-faint)">-rwx</span><span class="ls-name">Pastebin</span><span>-&gt;</span><span style="color:var(--cyan)">paste.steve0.dev</span></div>
+  <div class="ls-comment"><span class="hash">#</span> pasting stuff between devices</div>
+</a>
+
+<div class="stat-card">
+  <div class="stat-label">uptime</div>
+  <div class="stat-value">99.98%</div>
+  <div class="stat-delta up">▲ 0.04% vs last wk</div>
+</div>
+
+<div class="panel-box">a dashed panel-box for grouping content.</div>`,
+    table: `<table class="kit-table">
+  <thead><tr><th>name</th><th>tag</th><th>status</th></tr></thead>
+  <tbody>
+    <tr><td class="mono-strong">pastebin</td><td>tools</td><td><span class="badge badge-green">stable</span></td></tr>
+  </tbody>
+</table>`,
+    tabs: `<div class="tabs">
+  <button class="tab-btn active" data-tab="t1">readme.md</button>
+  <button class="tab-btn" data-tab="t2">changelog.md</button>
+</div>
+<div class="tab-panel active" id="t1">content one…</div>
+<div class="tab-panel" id="t2">content two…</div>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(btn.dataset.tab).classList.add('active');
+}));
+<\/script>`,
+    accordion: `<div class="accordion-item open">
+  <button class="accordion-head"><span>question?</span><span class="chevron">▸</span></button>
+  <div class="accordion-body">answer text here.</div>
+</div>
+
+<script>
+document.querySelectorAll('.accordion-head').forEach(h =>
+  h.addEventListener('click', () => h.parentElement.classList.toggle('open'))
+);
+<\/script>`,
+    nav: `<nav class="kit-nav">
+  <span class="brand">🐧 steve0.dev</span>
+  <div class="links">
+    <a href="#" class="active">~/stuff</a>
+    <a href="#">~/blog</a>
+  </div>
+</nav>
+
+<div class="crumbs"><a href="#">~</a><span class="sep">/</span><span style="color:var(--text)">pastebin</span></div>
+
+<div class="pager">
+  <button>‹</button><button class="active">1</button><button>2</button><button>›</button>
+</div>`,
+    'misc-inline': `<span class="tooltip-wrap" tabindex="0">
+  <button class="btn-icon">?</button>
+  <span class="tooltip-bubble">hover for details</span>
+</span>
+
+press <kbd>/</kbd> to filter, <kbd>n</kbd> for new
+
+<div class="user-chip">
+  <span class="avatar">S0</span>
+  <span class="meta"><span class="u">steve0</span><span class="h">staff · admin</span></span>
+</div>`,
+    modal: `<div class="modal-overlay" id="demoModal">
+  <div class="modal-box">
+    <div class="term-chrome">…titlebar…</div>
+    <div class="modal-body">confirm text here.</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost btn-sm">n — cancel</button>
+      <button class="btn btn-danger btn-sm">y — delete</button>
+    </div>
+  </div>
+</div>
+<!-- toggle with .open on .modal-overlay -->`,
+    codeblock: `<div class="code-block">
+  <div class="cb-head"><span>install.sh</span><button class="cb-copy" data-copy="curl -sL steve0.dev/get | sh">⧉ copy</button></div>
+  <pre>curl -sL steve0.dev/get | sh</pre>
+</div>`,
+    empty: `<div class="empty-state">
+  <span class="err">ls:</span> cannot access <span style="color:var(--text)">'archived/'</span>: No such entry
+  <span class="hint">nothing here yet.</span>
+</div>`
+  };
+
+  document.querySelectorAll('.snip-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const key = btn.dataset.snip;
+      const text = SNIPPETS[key] || '';
+      await navigator.clipboard.writeText(text);
+      showToast('markup copied — ' + key);
+    });
+  });
+
+  document.getElementById('buildStamp').textContent =
+    'rendered ' + new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+</script>
+</body>
+</html>

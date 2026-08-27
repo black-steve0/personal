@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>~/more</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐧</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/css/more.css">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  
+</style>
+</head>
+<body data-theme="dark">
+
+  <div class="topbar">
+    <span>steve0.dev</span>
+    <div class="top-actions">
+      <button class="icon-btn" id="roleToggle" title="Toggle viewer role (affects permission bits below)" aria-label="Toggle viewer role" style="width:auto; padding:0 8px;">whoami: guest</button>
+      <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle light/dark theme">◐</button>
+      <button class="icon-btn" id="exportBtn" title="Export list as JSON" aria-label="Export as JSON">⇩</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="terminal">
+      <div class="term-chrome">
+        <div class="term-chrome-left">
+          <span class="tux">🐧</span>
+          <span class="term-title">steve0@more: ~/more — bash</span>
+        </div>
+        <div class="term-winctl">
+          <span>_</span><span>□</span><span class="close">×</span>
+        </div>
+      </div>
+
+      <div class="term-body">
+        <div class="term-line"><span class="p1">steve0</span><span style="color:var(--text-faint)">@</span><span class="p2">more</span><span style="color:var(--text-faint)">:</span><span class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="cmd" id="typed"></span></div>
+        <p class="term-sub">random things from my site and around. page exists purely so you can find the stuff i wanst able to nonchalantly link to anything. </p>
+
+        <div class="shell-controls">
+          <div class="prompt-row">
+            <span class="static"><span class="p1">steve0</span><span style="color:var(--text-faint)">@</span><span class="p2">more</span><span style="color:var(--text-faint)">:</span><span class="path">~</span><span style="color:var(--text-faint)">$</span> ls -la | grep -i</span>
+            <input type="text" id="searchInput" class="inline-input" placeholder="type to filter…" autocomplete="off">
+            <span class="kbd-hint">/</span>
+          </div>
+          <div class="prompt-row">
+            <span class="static">--sort</span>
+            <select id="sortSelect" aria-label="Sort order">
+              <option value="default">none</option>
+              <option value="az">name (a-z)</option>
+              <option value="za">name (z-a)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flags-row" id="tagRow">
+          <!-- tag flags injected here, plus add-new flag -->
+        </div>
+
+        <div class="add-panel" id="addPanel">
+          <div class="term-line heredoc-open" id="heredocLine"><span class="p1">steve0</span>@<span class="p2">more</span>:<span class="path">~</span>$ cat &gt;&gt; <span class="p2">new-entry.txt</span> &lt;&lt;'EOF'</div>
+          <div class="add-grid">
+            <div><label for="f-title">name</label><input id="f-title" placeholder="Pastebin"></div>
+            <div><label for="f-tag">tag</label><input id="f-tag" placeholder="tools"></div>
+            <div><label for="f-type">type</label>
+              <select id="f-type">
+                <option value="app">app (-)</option>
+                <option value="site">site (d)</option>
+                <option value="link">link (l)</option>
+              </select>
+            </div>
+            <div><label for="f-archived">archived</label>
+              <select id="f-archived">
+                <option value="no">no</option>
+                <option value="yes">yes (drops x)</option>
+              </select>
+            </div>
+            <div class="full"><label for="f-url">url</label><input id="f-url" placeholder="https://…"></div>
+            <div class="full"><label for="f-desc">description</label><textarea id="f-desc" placeholder="what it does, why it exists"></textarea></div>
+          </div>
+          <div class="term-line heredoc-close">EOF</div>
+          <div class="add-actions">
+            <button class="btn-primary" id="f-submit">write entry</button>
+            <button class="btn-ghost" id="f-cancel">^C cancel</button>
+          </div>
+          <div class="snippet-box" id="snippetBox">
+            <p># this page can't write to disk on its own — paste this into the ITEMS array in &lt;script&gt; to keep it for good:</p>
+            <pre id="snippetText"></pre>
+            <button class="btn-ghost" id="copySnippet">copy snippet</button>
+          </div>
+        </div>
+
+        <div class="ls-total" id="listCount">total 0</div>
+        <ul class="file-list" id="fileList"></ul>
+
+        <div class="term-line term-footer-line"><span class="p1">steve0</span><span style="color:var(--text-faint)">@</span><span class="p2">more</span><span style="color:var(--text-faint)">:</span><span class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="block-cursor"></span></div>
+      </div>
+    </div>
+
+    <footer>
+      <!-- <span>/ filter · n new entry · esc clear</span> -->
+      <span id="buildStamp"></span>
+    </footer>
+  </div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/more.js"></script>
+</body>
+</html>

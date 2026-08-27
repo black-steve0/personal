@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — steve0.dev</title>
+    <link rel="stylesheet" href="/css/index.css">
+    <style>
+        .err{ color: var(--red, #e0665c); }
+        .warn{ color: var(--amber, #e0a458); }
+        .info{ color: var(--cyan, #56c2d6); }
+        .accent-red{ color: var(--red, #e0665c); }
+        #reqPath{ color: var(--text, #d6dbe0); }
+    </style>
+</head>
+
+<body data-theme="dark">
+    <div class="left">
+        <div class="terminal">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">guest@steve0.dev:
+                        ~/sidebar — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+            <div class="term-body">
+                <div class="term-line"><span class="p1">guest</span><span style="color:var(--text-faint)">@</span><span
+                        class="p2">steve0.dev</span><span style="color:var(--text-faint)">:</span><span
+                        class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="cmd"
+                        id="typed"></span><span class="block-cursor"></span>cat html/parts/sidebar.html <span class="p1">⏎</span></div>
+
+                <p style="color:darkgray">imagine losing your way around a website lol couldnt be me</p>
+
+            </div>
+        </div>
+    </div>
+    <div class="center">
+        <div class="topbar">
+            <a href="/">steve0.dev</a>
+            <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle light/dark theme">◐</button>
+        </div>
+
+        <div class="h-boot" id="bootLog">
+            <div><span class="err">[err]</span> cd <span id="reqPath">/unknown</span></div>
+            <div><span class="err">[err]</span> stat(<span id="reqPath2">/unknown</span>): No such file or directory</div>
+            <div><span class="warn">[warn]</span> nothing mounted at this path in ~/sitemap</div>
+            <div><span class="ok">[ok]</span> loading 404 page</div>
+        </div>
+
+        <div class="terminal">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">guest@steve0:
+                        ~/404 — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+
+            <div class="term-body">
+                <div class="term-line"><span class="p1">guest</span><span style="color:var(--text-faint)">@</span><span
+                        class="p2">steve0.dev</span><span style="color:var(--text-faint)">:</span><span
+                        class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="cmd"
+                        id="typed2"></span><span class="block-cursor"></span>cat html/pages/404.html <span id="reqPath3">/unknown</span><span class="p1">⏎</span></div>
+
+                <section class="kit-section" id="hero">
+                    <div class="hero">
+                        cd <span id="reqPath">/unknown</span>: <span class="accent-red">no such file or directory</span>
+                        <p class="h-sub">
+                            couldnt find what you were looking for. Perhaps you're looking for a page that has been moved or no longer exists? or maybe you just made a spelling mistake in which case heres a hand:<br>
+                            <br>
+                            
+                        </p><br><br><br>
+                        <a href="https://www.gamestolearnenglish.com/spelling-bee/#game" class="choice cyan"
+                        ><span class="arrow">></span>
+                        1. teach me how to spell. curl -v https://gamestolearnenglish.com/</a><br>
+                        <a href="/" class="choice green"
+                        ><span class="arrow">></span>
+                        2. take me back home. cd ~/</a><br>
+                        <a href="javascript:history.back()" class="choice red"
+                        ><span class="arrow">></span>
+                        3. actually, take me back where i came from. cd ../</a><br>
+                        <br>
+                    </div>
+                </section>
+                <div class="term-line" style="margin-top:6px;"><span class="p1">guest</span><span
+                            style="color:var(--text-faint)">@</span><span class="p2">steve0.dev</span><span
+                            style="color:var(--text-faint)">:</span><span class="path">~</span><span
+                            style="color:var(--text-faint)">$</span> <span class="block-cursor"></span></div>
+
+            </div>
+        </div>
+
+
+    </div>
+    <div class="right">
+
+    </div>
+
+    <script>
+        // fill in today's date on the two left-hand sidebar terminals, matching index.html
+        (function(){
+            const today = new Date().toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' });
+            document.querySelectorAll('.left .term-body').forEach(el => {
+                el.innerHTML = el.innerHTML.replace('today is ', 'today is ' + today);
+            });
+        })();
+
+        // show the actual path that 404'd, wherever it appears
+        (function(){
+            const path = '~'+window.location.pathname+ '/' || '/unknown';
+            document.querySelectorAll('#reqPath, #reqPath2').forEach(el => el.textContent = path);
+            const el3 = document.getElementById('reqPath3');
+            if(el3) el3.textContent = "'" + path + "'";
+        })();
+
+        // simple typing effect for the two command prompts, matching index.html's feel
+        function typeInto(el, text, delay){
+            let i = 0;
+            (function step(){
+                if(i <= text.length){ el.textContent = text.slice(0, i); i++; setTimeout(step, 26 + Math.random()*32); }
+            })();
+        }
+        const t1 = document.getElementById('typed');
+        const t2 = document.getElementById('typed2');
+        if(t1) typeInto(t1, '', 0);
+        if(t2) typeInto(t2, '', 0);
+
+        const themeToggle = document.getElementById('themeToggle');
+        if(themeToggle){
+            themeToggle.addEventListener('click', () => {
+                const current = document.body.getAttribute('data-theme');
+                const next = current === 'dark' ? 'light' : 'dark';
+                document.body.setAttribute('data-theme', next);
+                themeToggle.textContent = next === 'dark' ? '◐' : '◑';
+            });
+        }
+    </script>
+</body>
+
+</html>
