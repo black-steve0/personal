@@ -3,6 +3,7 @@
     "name": "Undertale infinite",
     "short_desc": "Configure Niri on Arch Linux to run a monitor at 200Hz.",
     "play": "games/undertale",
+    "page": "game",
     "source": null
   },
   {
