@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/index.css">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div class="left" style="min-width:25%; max-width:25%;">
+        <div class="topbar">
+            <a href="steve0.dev">steve0.dev</a>
+            <button class="icon-btn" id="themeToggle" title="Toggle theme"
+                aria-label="Toggle light/dark theme">◐</button>
+        </div>
+        <div class="h-boot">
+            <div><span class="ok">[ok]</span> loaded ~/.bashrc</div>
+            <div><span class="ok">[ok]</span> mounted ~/projects (14 entries)</div>
+            <div><span class="ok">[ok]</span> welcome back, or hello for the first time.</div>
+        </div>
+
+
+        <div class="terminal">
+            <div class="term-chrome">
+                <div class="term-chrome-left"><span class="tux">🐧</span><span class="term-title">guest@steve0:
+                        ~/games — bash</span></div>
+                <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
+            </div>
+
+            <div class="term-body" id="terminal">
+                <div class="term-line"><span class="p1">guest</span><span style="color:var(--text-faint)">@</span><span
+                        class="p2">steve0.dev</span><span style="color:var(--text-faint)">:</span><span
+                        class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="cmd"
+                        id="typed"></span><span class="block-cursor"></span>../html/pages/show-games.sh <span
+                        class="p1">⏎</span></div>
+
+                <section class="kit-section" id="hero">
+                    <div class="hero">
+                        <div class="term-line">fetching games...</div>
+                        <div class="term-line">prepairing images...</div>
+                        <div class="term-line">running machines...</div>
+                        <div class="term-line">attempting to run <span id="games-number"></span> machines...</div>
+                    </div>
+                </section>
+                <!-- <div class="term-line" id="line" style="margin-top:6px;">
+                    <span class="p1">guest</span><span style="color:var(--text-faint)">@</span><span
+                        class="p2">steve.dev</span><span style="color:var(--text-faint)">:</span><span
+                        class="path">~</span><span style="color:var(--text-faint)">$</span> <span
+                        class="block-cursor"></span>
+                    <span id="command" style="color:var(--text-faint)"></span>
+                </div> -->
+            </div>
+        </div>
+    </div>
+    <div class="right" style="min-width:75%; max-width:75%">
+        <div id="games-container"
+            style="width:100%; grid-template-columns: repeat(auto-fill, minmax(600px, 1fr)); display:grid; gap:0; align-items: start;">
+
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            loadGames()
+        });
+
+
+
+        async function loadGames() {
+            const parent = document.getElementById("games-container");
+
+            const response = await fetch("games.json");
+            const data = await response.json();
+
+            document.getElementById("games-number").innerText = data.length;
+
+            data.forEach(game => {
+                let gameElement = document.createElement("div");
+
+                gameElement.innerHTML = `
+                <div class="code-block" style="margin-right: 4%; margin-bottom: 4%; height:400px">
+                    <div class="cb-head"><span>${game.name}.exe</span>
+                        <a class="cb-copy" href="games/undertale">⧉ open</a>
+                    </div>
+                    <iframe src=${game.play} style="display:block; width:100%; min-height:100%; border:none;"></iframe>
+                </div>
+                `
+
+                parent.appendChild(gameElement)
+            });
+
+            console.log(data);
+        }
+    </script>
+
+</body>
+
+</html>

@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/index.css">
+    <!-- <link rel="stylesheet" href="css/index.css"> -->
+    <link rel="stylesheet" href="css/index.css">
 </head>
 
 <body data-theme="dark">
@@ -16,11 +17,15 @@
                 <div class="term-winctl"><span>_</span><span>□</span><span class="close">×</span></div>
             </div>
             <div class="term-body">
-                <div class="term-line"><span class="p1">guest</span><span style="color:var(--text-faint)">@</span><span
-                        class="p2">steve0.dev</span><span style="color:var(--text-faint)">:</span><span
-                        class="path">~</span><span style="color:var(--text-faint)">$</span> <span class="cmd"
-                        id="typed"></span><span class="block-cursor"></span>cat html/parts/sidebar.html <span
-                        class="p1">⏎</span></div>
+                <div class="term-line">
+                    <span class="p1">guest</span>
+                    <span style="color:var(--text-faint)">@</span>
+                    <span class="p2">steve0.dev</span>
+                    <span style="color:var(--text-faint)">:</span>
+                    <span class="path">~</span><span style="color:var(--text-faint)">$</span>
+                    <span class="cmd" id="typed"></span><span class="block-cursor"></span>cat html/parts/sidebar.html
+                    <span class="p1">⏎</span>
+                </div>
 
             </div>
         </div>
@@ -108,7 +113,10 @@
 
                 <section class="kit-section" id="hero">
                     <div class="hero">
-                        <h1><div style="color:#333">&lt;h1&gt;</div>Welcome to<pre> </pre><span class="accent">steve0</span>.dev<div style="color:#333">&lt;/h1&gt;</div></h1>
+                        <h1>
+                            <div style="color:#333">&lt;h1&gt;</div>Welcome to
+                            <pre> </pre><span class="accent">steve0</span>.dev<div style="color:#333">&lt;/h1&gt;</div>
+                        </h1>
                         <p class="h-sub">
                             This is just a personal website where i put random stuff i wanna share or use and all
                             that.<br>
@@ -124,7 +132,7 @@
                         <a onclick="runCommand(`bio`)" class="choice cyan" onmouseover="consoleWrite(`cat ~/me`)"
                             onmouseout="consoleWrite(``)"><span class="arrow">></span>
                             2. who are you? cat ~/me</a><br>
-                        <a href="#projects" class="choice red" onmouseover="consoleWrite(`cd ~/games`)"
+                        <a href="games" class="choice red" onmouseover="consoleWrite(`cd ~/games`)"
                             onmouseout="consoleWrite(``)"><span class="arrow">></span>
                             3. you got games on yo site? cd ~/games</a>
                     </div>

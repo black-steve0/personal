@@ -348,6 +348,7 @@ a {
 
     color: var(--text-faint);
 }
+
 a:hover {
     text-decoration: underline;
 }
@@ -363,7 +364,7 @@ a:hover {
 
 .term-line .p1 {
     color: var(--green);
-    
+
 }
 
 .term-line .p2 {
@@ -386,32 +387,28 @@ a:hover {
 .choice.cyan {
     color: var(--cyan);
 }
+
 .choice.green {
     color: var(--green);
 }
+
 .choice.red {
     color: var(--red);
 }
 
 .choice.cyan:hover {
-    background-image: radial-gradient(
-        color-mix(in srgb, var(--cyan) 30%, black) 1px,
-        transparent 1px
-    );
+    background-image: radial-gradient(color-mix(in srgb, var(--cyan) 30%, black) 1px,
+            transparent 1px);
 }
 
 .choice.green:hover {
-    background-image: radial-gradient(
-        color-mix(in srgb, var(--green) 30%, black) 1px,
-        transparent 1px
-    );
+    background-image: radial-gradient(color-mix(in srgb, var(--green) 30%, black) 1px,
+            transparent 1px);
 }
 
 .choice.red:hover {
-    background-image: radial-gradient(
-        color-mix(in srgb, var(--red) 30%, black) 1px,
-        transparent 1px
-    );
+    background-image: radial-gradient(color-mix(in srgb, var(--red) 30%, black) 1px,
+            transparent 1px);
 }
 
 .arrow {
@@ -426,79 +423,125 @@ a:hover {
 
 
 /* 1. bracket button — [ like this ] */
-.btn-bracket{
-  font-family: var(--mono);
-  font-size: 12.5px;
-  font-weight: 600;
-  background: none;
-  border: none;
-  color: var(--text-dim);
-  cursor: pointer;
-  padding: 4px 2px;
+.btn-bracket {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    padding: 4px 2px;
 }
-.btn-bracket::before{ content: "[ "; color: var(--text-faint); }
-.btn-bracket::after{ content: " ]"; color: var(--text-faint); }
-.btn-bracket:hover{ color: var(--amber); }
-.btn-bracket:hover::before, .btn-bracket:hover::after{ color: var(--amber-dim); }
+
+.btn-bracket::before {
+    content: "[ ";
+    color: var(--text-faint);
+}
+
+.btn-bracket::after {
+    content: " ]";
+    color: var(--text-faint);
+}
+
+.btn-bracket:hover {
+    color: var(--amber);
+}
+
+.btn-bracket:hover::before,
+.btn-bracket:hover::after {
+    color: var(--amber-dim);
+}
 
 /* 2. caret button — < like this > */
-.btn-caret{
-  font-family: var(--mono);
-  font-size: 12.5px;
-  background: none;
-  border: none;
-  color: var(--cyan);
-  cursor: pointer;
-  padding: 4px 2px;
+.btn-caret {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: none;
+    border: none;
+    color: var(--cyan);
+    cursor: pointer;
+    padding: 4px 2px;
 }
-.btn-caret::before{ content: "< "; color: var(--text-faint); }
-.btn-caret::after{ content: " >"; color: var(--text-faint); }
-.btn-caret:hover{ color: var(--text); }
+
+.btn-caret::before {
+    content: "< ";
+    color: var(--text-faint);
+}
+
+.btn-caret::after {
+    content: " >";
+    color: var(--text-faint);
+}
+
+.btn-caret:hover {
+    color: var(--text);
+}
 
 /* 3. box-drawn button — full unicode border, like a real terminal prompt */
-.btn-box{
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--text-dim);
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 0; /* keep corners square, more "ASCII" */
-  padding: 6px 14px;
-  cursor: pointer;
-  position: relative;
+.btn-box {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    /* keep corners square, more "ASCII" */
+    padding: 6px 14px;
+    cursor: pointer;
+    position: relative;
 }
-.btn-box:hover{ color: var(--amber); border-color: var(--amber-dim); }
-.btn-box:active{ transform: translate(1px, 1px); }
+
+.btn-box:hover {
+    color: var(--amber);
+    border-color: var(--amber-dim);
+}
+
+.btn-box:active {
+    transform: translate(1px, 1px);
+}
 
 /* 4. keycap button — looks like a pressed key, e.g. [ ENTER ] */
-.btn-key{
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text);
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-bottom-width: 3px;
-  border-radius: 3px;
-  padding: 5px 10px;
-  cursor: pointer;
-  letter-spacing: 0.03em;
+.btn-key {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-bottom-width: 3px;
+    border-radius: 3px;
+    padding: 5px 10px;
+    cursor: pointer;
+    letter-spacing: 0.03em;
 }
-.btn-key:hover{ border-color: var(--amber-dim); color: var(--amber); }
-.btn-key:active{ border-bottom-width: 1px; transform: translateY(2px); }
+
+.btn-key:hover {
+    border-color: var(--amber-dim);
+    color: var(--amber);
+}
+
+.btn-key:active {
+    border-bottom-width: 1px;
+    transform: translateY(2px);
+}
 
 /* 5. dashed toggle button — ┄ style, good for secondary actions */
-.btn-dashed{
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--text-faint);
-  background: none;
-  border: 1px dashed var(--border);
-  border-radius: 3px;
-  padding: 5px 12px;
-  cursor: pointer;
+.btn-dashed {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    background: none;
+    border: 1px dashed var(--border);
+    border-radius: 3px;
+    padding: 5px 12px;
+    cursor: pointer;
 }
-.btn-dashed:hover{ color: var(--cyan); border-color: var(--cyan-dim); }
+
+.btn-dashed:hover {
+    color: var(--cyan);
+    border-color: var(--cyan-dim);
+}
 
 .guestbook-log {
     display: flex;
@@ -585,3 +628,52 @@ a:hover {
     min-height: 14px;
 }
 
+.code-block {
+    background: var(--panel);
+    border: 1px solid var(--border-soft);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.code-block .cb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--text-faint);
+}
+
+.code-block pre {
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--cyan);
+    line-height: 1.6;
+}
+
+.code-block .cb-copy {
+    background: none;
+    border: none;
+    color: var(--text-faint);
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.code-block .cb-copy:hover {
+    color: var(--text);
+}
+
+.code-block .cb-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--text-faint);
+}
