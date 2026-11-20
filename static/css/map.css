@@ -21,6 +21,10 @@
     --violet-dim: #7865a0;
     --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
     --sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+    --irl: #56c2d6;
+    --online: #e0665c;
+    --both: #a68cd6;
 }
 
 [data-theme="light"] {
